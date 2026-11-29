@@ -1,0 +1,450 @@
+{
+ "2018_S0": {
+  "rows": [
+   {
+    "candidate": "official_2019",
+    "dlogL": 0.0,
+    "p_beats_best": 0.0,
+    "p_beats_all": 0.5025,
+    "rho": 0.6964423962821688,
+    "brier": 0.05103730158730159
+   },
+   {
+    "candidate": "worldpop_1km_2019",
+    "dlogL": -9.061525290616373,
+    "p_beats_best": 0.262,
+    "p_beats_all": 0.0245,
+    "rho": 0.6878053597232566,
+    "brier": 0.06729172335600905
+   },
+   {
+    "candidate": "worldpop_constrained_2020",
+    "dlogL": -2.825811690298906,
+    "p_beats_best": 0.431,
+    "p_beats_all": 0.3425,
+    "rho": 0.6801755638881192,
+    "brier": 0.06620317460317461
+   },
+   {
+    "candidate": "ghs_pop_2020",
+    "dlogL": -5.854539376727189,
+    "p_beats_best": 0.3245,
+    "p_beats_all": 0.0375,
+    "rho": 0.6879808307274486,
+    "brier": 0.06417539682539683
+   },
+   {
+    "candidate": "meta_hrsl_2020",
+    "dlogL": -6.020935778150488,
+    "p_beats_best": 0.3415,
+    "p_beats_all": 0.007,
+    "rho": 0.6894931044270187,
+    "brier": 0.0648157596371882
+   },
+   {
+    "candidate": "worldpop_bottomup_2023",
+    "dlogL": -7.034829163535505,
+    "p_beats_best": 0.226,
+    "p_beats_all": 0.086,
+    "rho": 0.6707964843582738,
+    "brier": 0.05871394557823129
+   },
+   {
+    "candidate": "geo_mean",
+    "dlogL": -1.6446305594990918,
+    "p_beats_best": 0.447,
+    "p_beats_all": 0.151,
+    "rho": 0.6768871850577769,
+    "brier": 0.06386655328798185
+   },
+   {
+    "candidate": "arith_mean",
+    "dlogL": -3.2882247339766764,
+    "p_beats_best": 0.388,
+    "p_beats_all": 0.027,
+    "rho": 0.6808949086144038,
+    "brier": 0.06489773242630385
+   },
+   {
+    "candidate": "median",
+    "dlogL": -5.757702183112997,
+    "p_beats_best": 0.334,
+    "p_beats_all": 0.0005,
+    "rho": 0.6864409435524562,
+    "brier": 0.06388390022675737
+   },
+   {
+    "candidate": "combo_insample",
+    "dlogL": 9.334443053262476,
+    "p_beats_best": 0.9365,
+    "p_beats_all": 0.799,
+    "rho": 0.6844841986815606,
+    "brier": 0.05112789115646258
+   },
+   {
+    "candidate": "combo_cross",
+    "dlogL": -4.225351097462408,
+    "p_beats_best": 0.357,
+    "p_beats_all": 0.08,
+    "rho": 0.6824449087649398,
+    "brier": 0.06189240362811791
+   },
+   {
+    "candidate": "combo_phone",
+    "dlogL": 7.07646384295731,
+    "p_beats_best": 0.97,
+    "p_beats_all": 0.73,
+    "rho": 0.7005150780352446,
+    "brier": 0.04775759637188208
+   }
+  ],
+  "weights_insample": {
+   "official_2019": 0.7440031774203952,
+   "worldpop_1km_2019": 1.6704494628668256e-05,
+   "worldpop_constrained_2020": 0.2556376375778882,
+   "ghs_pop_2020": 3.8141399798438777e-06,
+   "meta_hrsl_2020": 0.000338576511270613,
+   "worldpop_bottomup_2023": 8.985583759318461e-08
+  },
+  "best_single": "official_2019",
+  "winner_other": "ghs_pop_2020"
+ },
+ "2018_S3": {
+  "rows": [
+   {
+    "candidate": "official_2019",
+    "dlogL": 0.0,
+    "p_beats_best": 0.0,
+    "p_beats_all": 0.6545,
+    "rho": 0.7080501987256783,
+    "brier": 0.05148027210884354
+   },
+   {
+    "candidate": "worldpop_1km_2019",
+    "dlogL": -15.193206579867365,
+    "p_beats_best": 0.1685,
+    "p_beats_all": 0.051,
+    "rho": 0.7121567050734446,
+    "brier": 0.0666705215419501
+   },
+   {
+    "candidate": "worldpop_constrained_2020",
+    "dlogL": -12.945571753793956,
+    "p_beats_best": 0.1835,
+    "p_beats_all": 0.097,
+    "rho": 0.7146566054188193,
+    "brier": 0.06415884353741498
+   },
+   {
+    "candidate": "ghs_pop_2020",
+    "dlogL": -12.548701384193919,
+    "p_beats_best": 0.157,
+    "p_beats_all": 0.015,
+    "rho": 0.7082764965499908,
+    "brier": 0.0659205215419501
+   },
+   {
+    "candidate": "meta_hrsl_2020",
+    "dlogL": -14.526373786125987,
+    "p_beats_best": 0.1575,
+    "p_beats_all": 0.006,
+    "rho": 0.7165523856903528,
+    "brier": 0.06070249433106577
+   },
+   {
+    "candidate": "worldpop_bottomup_2023",
+    "dlogL": -4.116572125172752,
+    "p_beats_best": 0.2465,
+    "p_beats_all": 0.1765,
+    "rho": 0.7268478843890136,
+    "brier": 0.05017993197278911
+   },
+   {
+    "candidate": "geo_mean",
+    "dlogL": -10.222741548479462,
+    "p_beats_best": 0.2035,
+    "p_beats_all": 0.074,
+    "rho": 0.7030391887235339,
+    "brier": 0.06281995464852608
+   },
+   {
+    "candidate": "arith_mean",
+    "dlogL": -11.293466190892104,
+    "p_beats_best": 0.1815,
+    "p_beats_all": 0.0205,
+    "rho": 0.7123386219353731,
+    "brier": 0.060798752834467125
+   },
+   {
+    "candidate": "median",
+    "dlogL": -13.680514511430374,
+    "p_beats_best": 0.1645,
+    "p_beats_all": 0.0005,
+    "rho": 0.711207839437191,
+    "brier": 0.06225714285714286
+   },
+   {
+    "candidate": "combo_insample",
+    "dlogL": 1.837411588782743,
+    "p_beats_best": 0.771,
+    "p_beats_all": 0.5935,
+    "rho": 0.7077847412431434,
+    "brier": 0.054346485260770974
+   },
+   {
+    "candidate": "combo_cross",
+    "dlogL": -8.235049980960866,
+    "p_beats_best": 0.174,
+    "p_beats_all": 0.031,
+    "rho": 0.7044860508516692,
+    "brier": 0.06051020408163265
+   },
+   {
+    "candidate": "combo_phone",
+    "dlogL": 1.5675051407051797,
+    "p_beats_best": 0.726,
+    "p_beats_all": 0.556,
+    "rho": 0.7003533236036583,
+    "brier": 0.05468151927437642
+   }
+  ],
+  "weights_insample": {
+   "official_2019": 0.7402008615930237,
+   "worldpop_1km_2019": 3.5357051866450405e-05,
+   "worldpop_constrained_2020": 0.12255160951544941,
+   "ghs_pop_2020": 1.2324722949240402e-07,
+   "meta_hrsl_2020": 1.2391265822970685e-05,
+   "worldpop_bottomup_2023": 0.13719965732660816
+  },
+  "best_single": "official_2019",
+  "winner_other": "ghs_pop_2020"
+ },
+ "2026_S0": {
+  "rows": [
+   {
+    "candidate": "official_2019",
+    "dlogL": -3.643082740396494,
+    "p_beats_best": 0.142,
+    "p_beats_all": 0.036,
+    "rho": 0.6756276009477974,
+    "brier": 0.1734776422764228
+   },
+   {
+    "candidate": "worldpop_1km_2019",
+    "dlogL": -3.6489399263191444,
+    "p_beats_best": 0.1465,
+    "p_beats_all": 0.038,
+    "rho": 0.6890774865293857,
+    "brier": 0.17082242547425475
+   },
+   {
+    "candidate": "worldpop_constrained_2020",
+    "dlogL": -2.806039188320028,
+    "p_beats_best": 0.149,
+    "p_beats_all": 0.009,
+    "rho": 0.6890466149081668,
+    "brier": 0.17022533875338755
+   },
+   {
+    "candidate": "ghs_pop_2020",
+    "dlogL": 0.0,
+    "p_beats_best": 0.0,
+    "p_beats_all": 0.5845,
+    "rho": 0.7041589009897219,
+    "brier": 0.17274756097560978
+   },
+   {
+    "candidate": "meta_hrsl_2020",
+    "dlogL": -2.1656953322790287,
+    "p_beats_best": 0.18,
+    "p_beats_all": 0.0495,
+    "rho": 0.6890094889394168,
+    "brier": 0.1745058943089431
+   },
+   {
+    "candidate": "worldpop_bottomup_2023",
+    "dlogL": -1.639172478796354,
+    "p_beats_best": 0.327,
+    "p_beats_all": 0.283,
+    "rho": 0.6894074568910111,
+    "brier": 0.1752830623306233
+   },
+   {
+    "candidate": "geo_mean",
+    "dlogL": -2.3002999373338753,
+    "p_beats_best": 0.121,
+    "p_beats_all": 0.0005,
+    "rho": 0.6902996373436963,
+    "brier": 0.17228130081300813
+   },
+   {
+    "candidate": "arith_mean",
+    "dlogL": -2.3689265173297827,
+    "p_beats_best": 0.1325,
+    "p_beats_all": 0.0005,
+    "rho": 0.6953346814549582,
+    "brier": 0.17435752032520324
+   },
+   {
+    "candidate": "median",
+    "dlogL": -2.5873036983639395,
+    "p_beats_best": 0.1235,
+    "p_beats_all": 0.0005,
+    "rho": 0.690365164847223,
+    "brier": 0.1712840108401084
+   },
+   {
+    "candidate": "combo_insample",
+    "dlogL": -0.13415078082289256,
+    "p_beats_best": 0.447,
+    "p_beats_all": 0.228,
+    "rho": 0.681767534223322,
+    "brier": 0.1764979674796748
+   },
+   {
+    "candidate": "combo_cross",
+    "dlogL": -3.2644846939820127,
+    "p_beats_best": 0.12,
+    "p_beats_all": 0.0,
+    "rho": 0.6752486029839673,
+    "brier": 0.1740071138211382
+   },
+   {
+    "candidate": "combo_phone",
+    "dlogL": -3.429665160276272,
+    "p_beats_best": 0.129,
+    "p_beats_all": 0.001,
+    "rho": 0.6884570921213979,
+    "brier": 0.17328204607046072
+   }
+  ],
+  "weights_insample": {
+   "official_2019": 8.843899746959247e-05,
+   "worldpop_1km_2019": 7.75028116929388e-08,
+   "worldpop_constrained_2020": 2.3314831934645418e-05,
+   "ghs_pop_2020": 0.688698550353564,
+   "meta_hrsl_2020": 7.90739039859761e-06,
+   "worldpop_bottomup_2023": 0.3111817109238216
+  },
+  "best_single": "ghs_pop_2020",
+  "winner_other": "official_2019"
+ },
+ "2026_S3": {
+  "rows": [
+   {
+    "candidate": "official_2019",
+    "dlogL": -2.6679670560652085,
+    "p_beats_best": 0.321,
+    "p_beats_all": 0.169,
+    "rho": 0.7077229614510169,
+    "brier": 0.12491585365853661
+   },
+   {
+    "candidate": "worldpop_1km_2019",
+    "dlogL": -2.2502272562469443,
+    "p_beats_best": 0.3155,
+    "p_beats_all": 0.0265,
+    "rho": 0.7242020660315523,
+    "brier": 0.12717743902439024
+   },
+   {
+    "candidate": "worldpop_constrained_2020",
+    "dlogL": -2.2024798704414934,
+    "p_beats_best": 0.3,
+    "p_beats_all": 0.0045,
+    "rho": 0.6992709846960468,
+    "brier": 0.12999356368563686
+   },
+   {
+    "candidate": "ghs_pop_2020",
+    "dlogL": 0.0,
+    "p_beats_best": 0.0,
+    "p_beats_all": 0.4815,
+    "rho": 0.7121644153422482,
+    "brier": 0.13263414634146342
+   },
+   {
+    "candidate": "meta_hrsl_2020",
+    "dlogL": -1.7617045493188925,
+    "p_beats_best": 0.317,
+    "p_beats_all": 0.0415,
+    "rho": 0.6972783230514228,
+    "brier": 0.132315243902439
+   },
+   {
+    "candidate": "worldpop_bottomup_2023",
+    "dlogL": -0.9028800529777072,
+    "p_beats_best": 0.4005,
+    "p_beats_all": 0.277,
+    "rho": 0.7132648461190195,
+    "brier": 0.13299308943089433
+   },
+   {
+    "candidate": "geo_mean",
+    "dlogL": -1.9117799140494753,
+    "p_beats_best": 0.2785,
+    "p_beats_all": 0.001,
+    "rho": 0.6882865957298006,
+    "brier": 0.13394579945799456
+   },
+   {
+    "candidate": "arith_mean",
+    "dlogL": -1.5861816538745188,
+    "p_beats_best": 0.2715,
+    "p_beats_all": 0.008,
+    "rho": 0.6865137288440165,
+    "brier": 0.1348128726287263
+   },
+   {
+    "candidate": "median",
+    "dlogL": -1.959226944684815,
+    "p_beats_best": 0.2915,
+    "p_beats_all": 0.0025,
+    "rho": 0.7067452371170195,
+    "brier": 0.13270623306233065
+   },
+   {
+    "candidate": "combo_insample",
+    "dlogL": 0.3042275707666704,
+    "p_beats_best": 0.5485,
+    "p_beats_all": 0.355,
+    "rho": 0.6922030543291204,
+    "brier": 0.1356279810298103
+   },
+   {
+    "candidate": "combo_cross",
+    "dlogL": -2.6131996954454735,
+    "p_beats_best": 0.303,
+    "p_beats_all": 0.0095,
+    "rho": 0.6973793761715621,
+    "brier": 0.12958943089430897
+   },
+   {
+    "candidate": "combo_phone",
+    "dlogL": -2.6543906005463214,
+    "p_beats_best": 0.313,
+    "p_beats_all": 0.015,
+    "rho": 0.716455933108876,
+    "brier": 0.12937283197831978
+   }
+  ],
+  "weights_insample": {
+   "official_2019": 3.5673108193317774e-06,
+   "worldpop_1km_2019": 2.2546799385907962e-06,
+   "worldpop_constrained_2020": 1.0374490251281707e-05,
+   "ghs_pop_2020": 0.5265687881632602,
+   "meta_hrsl_2020": 4.2406327715604836e-05,
+   "worldpop_bottomup_2023": 0.473372609028015
+  },
+  "best_single": "ghs_pop_2020",
+  "winner_other": "official_2019"
+ },
+ "phone_weights": {
+  "official_2019": 0.8676256877413324,
+  "worldpop_1km_2019": 9.765905655348156e-08,
+  "worldpop_constrained_2020": 0.13236797352902616,
+  "ghs_pop_2020": 6.045754347261736e-06,
+  "meta_hrsl_2020": 9.765718996367646e-08,
+  "worldpop_bottomup_2023": 9.765904743287373e-08
+ }
+}

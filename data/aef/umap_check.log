@@ -1,0 +1,21 @@
+384016 sampled pixels (311761 training, 72255 DRC); covariates missing for 0.0006
+
+== AlphaEarth only (64)
+  unit level: training nearest-neighbour distance median 1.50, 95th pct 2.91; DRC zones median 6.06; 165 of 178 DRC zones beyond the training 95th percentile (east 91/104, north 74/74)
+  farthest DRC zones from any training unit: Basali (Tshopo) 4.3x, Lowa (Tshopo) 4.3x, Ubundu (Tshopo) 4.3x, Opala (Tshopo) 4.3x, Aketi (Bas-Uele) 4.2x, Bafwagbogbo (Tshopo) 4.2x, Wanierukula (Tshopo) 4.2x, Abuzi (Nord-Ubangi) 4.2x
+  pixel domain classifier AUC (training vs DRC, 0.5 = indistinguishable): all DRC 1.00; eastern DRC only 0.99
+  reference AUCs: Rwanda vs Burundi 0.99; Uganda vs Rwanda+Burundi 1.00
+  reference: Uganda districts beyond the Rwanda+Burundi 95th percentile: 118 of 135 (median distance 2.0x the threshold; DRC zones vs all training: 2.1x)
+  feature distance vs geographic distance, training units: Spearman 0.63
+  feature distance vs geographic distance, DRC zones: Spearman 0.46
+
+== AlphaEarth + covariates (74)
+  unit level: training nearest-neighbour distance median 1.65, 95th pct 3.15; DRC zones median 6.36; 165 of 178 DRC zones beyond the training 95th percentile (east 91/104, north 74/74)
+  farthest DRC zones from any training unit: Basali (Tshopo) 4.0x, Lowa (Tshopo) 4.0x, Ubundu (Tshopo) 4.0x, Aketi (Bas-Uele) 3.9x, Bafwagbogbo (Tshopo) 3.9x, Opala (Tshopo) 3.9x, Wanierukula (Tshopo) 3.9x, Abuzi (Nord-Ubangi) 3.9x
+  pixel domain classifier AUC (training vs DRC, 0.5 = indistinguishable): all DRC 1.00; eastern DRC only 0.99
+  reference AUCs: Rwanda vs Burundi 0.99; Uganda vs Rwanda+Burundi 1.00
+  reference: Uganda districts beyond the Rwanda+Burundi 95th percentile: 118 of 135 (median distance 1.8x the threshold; DRC zones vs all training: 2.0x)
+  feature distance vs geographic distance, training units: Spearman 0.53
+  feature distance vs geographic distance, DRC zones: Spearman 0.43
+
+saved figures/fig10_feature_umap.png

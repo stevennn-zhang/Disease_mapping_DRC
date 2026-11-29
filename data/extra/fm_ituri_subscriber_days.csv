@@ -1,0 +1,520 @@
+Province,Health Zone,Avg days (prior),Avg days (follow-up),Log2 ratio,Flag
+Ituri,Lita,1.15334,1.08519,-0.088,
+Ituri,Nizi,0.98810,0.93205,-0.084,
+Ituri,Bambu,0.76736,0.81232,0.082,
+Ituri,Tchomia,0.57315,0.55053,-0.058,
+Ituri,Kilo,0.39727,0.35859,-0.148,
+Ituri,Gety,0.31743,0.29867,-0.088,
+Ituri,Damas,0.21449,0.19657,-0.126,
+Ituri,Komanda,0.21050,0.18738,-0.168,
+Ituri,Drodro,0.10256,0.08585,-0.257,
+Nord-Kivu,Katwa,0.05049,0.05021,-0.008,
+Ituri,Mambasa,0.04553,0.04492,-0.019,
+Ituri,Mahagi,0.05086,0.04373,-0.218,
+Ituri,Logo,0.04759,0.04263,-0.159,
+Ituri,Fataki,0.05076,0.03742,-0.440,
+Nord-Kivu,Butembo,0.03324,0.03058,-0.120,
+Ituri,Rimba,0.03343,0.02853,-0.229,
+Nord-Kivu,Beni,0.02895,0.02617,-0.146,
+Haut-Uele,Watsa,0.02525,0.02598,0.041,
+Ituri,Boga,0.03444,0.02424,-0.507,
+Ituri,Nyarambe,0.01772,0.01860,0.070,
+Ituri,Aru,0.01953,0.01857,-0.073,
+Tshopo,Makiso Kisangan,0.02113,0.01824,-0.212,
+Ituri,Nia Nia,0.01625,0.01560,-0.059,
+Ituri,Mandima,0.02223,0.01540,-0.530,
+Nord-Kivu,Oicha,0.01586,0.01479,-0.101,
+Ituri,Biringi,0.01373,0.01359,-0.015,
+Nord-Kivu,Musienene,0.01207,0.01308,0.116,
+Ituri,Angumu,0.01216,0.01238,0.026,
+Ituri,Kambala,0.01088,0.01153,0.084,
+Ituri,Lolwa,0.01330,0.01106,-0.266,
+Ituri,Ariwara,0.01177,0.01072,-0.135,
+Haut-Uele,Gombari,0.01107,0.01071,-0.048,
+Ituri,Rethy,0.00797,0.01056,0.406,
+Ituri,Aungba,0.00886,0.00890,0.006,
+Nord-Kivu,Kalunguta,0.00790,0.00810,0.036,
+Tshopo,Kabondo,0.01047,0.00731,-0.518,
+Nord-Kivu,Kyondo,0.00509,0.00667,0.390,
+Haut-Uele,Isiro,0.00774,0.00648,-0.256,
+Haut-Uele,Makoro,0.00540,0.00624,0.209,
+Nord-Kivu,Goma,0.00579,0.00488,-0.247,
+Kinshasa,Gombe,0.00654,0.00474,-0.464,
+Haut-Uele,Dungu,0.00396,0.00467,0.238,
+Nord-Kivu,Karisimbi,0.00524,0.00417,-0.330,
+Nord-Kivu,Mutwanga,0.00400,0.00405,0.018,
+Haut-Uele,Wamba,0.00450,0.00397,-0.181,
+Tshopo,Tshopo,0.00487,0.00351,-0.472,
+Nord-Kivu,Masereka,0.00294,0.00319,0.118,
+Kinshasa,Binza Ozone,0.00423,0.00300,-0.496,
+Tshopo,Mangobo,0.00408,0.00298,-0.453,
+Nord-Kivu,Nyiragongo,0.00320,0.00298,-0.103,
+Tshopo,Bafwasende,0.00274,0.00277,0.016,
+Nord-Kivu,Kayna,0.00214,0.00274,0.357,
+Kinshasa,Limete,0.00330,0.00267,-0.306,
+Sud-Kivu,Katana,0.00133,0.00250,0.911,
+Sud-Kivu,Ibanda,0.00210,0.00242,0.205,
+Kinshasa,Lingwala,0.00343,0.00224,-0.615,
+Nord-Kivu,Mabalako,0.00347,0.00222,-0.644,
+Kinshasa,Kokolo,0.00269,0.00214,-0.330,
+Tshopo,Wanierukula,0.00186,0.00208,0.161,
+Nord-Kivu,Lubero,0.00212,0.00191,-0.150,
+Kinshasa,Nsele,0.00271,0.00184,-0.559,
+Kinshasa,Lemba,0.00232,0.00168,-0.466,
+Tshopo,Lubunga,0.00191,0.00165,-0.211,
+Kinshasa,Kintambo,0.00212,0.00161,-0.397,
+Kinshasa,Kasa Vubu,0.00241,0.00161,-0.582,
+Sud-Kivu,Kadutu,0.00103,0.00159,0.626,
+Kinshasa,Kinshasa,0.00236,0.00139,-0.764,
+Nord-Kivu,Rutshuru,0.00065,0.00136,1.065,
+Kinshasa,Kalamu 1,0.00222,0.00134,-0.728,
+Sud-Kivu,Minova,0.00014,0.00123,1.585,
+Kinshasa,Binza Meteo,0.00118,0.00113,-0.062,
+Haut-Uele,Pawa,0.00096,0.00107,0.157,
+Ituri,Adi,0.00108,0.00103,-0.068,
+Kinshasa,Bandalungwa,0.00161,0.00100,-0.687,
+Kinshasa,Matete,0.00133,0.00095,-0.485,
+Kinshasa,Masina 1,0.00122,0.00087,-0.488,
+Sud-Kivu,Bagira,0.00049,0.00082,0.743,
+Nord-Kivu,Walikale,0.00059,0.00081,0.457,
+Haut-Katanga,Lubumbashi,0.00078,0.00078,0,
+Ituri,Laybo,0.00083,0.00071,-0.225,
+Kinshasa,Barumbu,0.00096,0.00070,-0.456,
+Kinshasa,Mont Ngafula 1,0.00122,0.00068,-0.843,
+Kinshasa,Mont Ngafula 2,0.00103,0.00067,-0.620,
+Kinshasa,Selembao,0.00115,0.00067,-0.779,
+Kinshasa,Kingabwa,0.00085,0.00059,-0.527,
+Tshopo,Bafwagbogbo,0.00070,0.00055,-0.348,
+Sud-Kivu,Kalehe,0.00005,0.00054,1.585,
+Haut-Uele,Faradje,0.00065,0.00053,-0.294,
+Kinshasa,Masina 2,0.00062,0.00052,-0.254,
+Haut-Uele,Aba,0.00047,0.00051,0.118,
+Nord-Kivu,Alimbongo,0.00047,0.00051,0.118,
+Sud-Kivu,Mwana,0.00045,0.00049,0.123,
+Sud-Kivu,Kabare,0.00046,0.00048,0.061,
+Kinshasa,Kikimi,0.00064,0.00048,-0.415,
+Haut-Katanga,Mumbunda,0.00037,0.00047,0.345,
+Haut-Uele,Niangara,0.00084,0.00045,-0.900,
+Tanganyika,Nyemba,0.00050,0.00045,-0.152,
+Kinshasa,Ndjili,0.00065,0.00045,-0.531,
+Maniema,Kindu,0.00041,0.00044,0.102,
+Kinshasa,Ngiri Ngiri,0.00069,0.00044,-0.649,
+Haut-Uele,Rungu,0.00071,0.00041,-0.792,
+Nord-Kivu,Bambo,0.00013,0.00040,1.585,
+Mongala,Yamaluka,0.00037,0.00036,-0.040,
+Sud-Kivu,Uvira,0.00057,0.00035,-0.704,
+Kinshasa,Police,0.00040,0.00035,-0.193,
+Kinshasa,Maluku 1,0.00019,0.00034,0.840,
+Nord-Kivu,Manguredjipa,0.00037,0.00034,-0.122,
+Tshopo,Isangi,0.00020,0.00033,0.722,
+Kinshasa,Kalamu 2,0.00047,0.00030,-0.648,
+Tshopo,Banalia,0.00043,0.00030,-0.519,
+Kinshasa,Kingasani,0.00040,0.00029,-0.464,
+Haut-Katanga,Tshamilemba,0.00033,0.00026,-0.344,
+Tanganyika,Kalemie,0.00031,0.00025,-0.310,
+Kinshasa,Makala,0.00030,0.00025,-0.263,
+Nord-Kivu,Kamango,0.00037,0.00024,-0.624,
+Lualaba,Manika,0.00036,0.00023,-0.646,
+Kinshasa,Kisenso,0.00042,0.00022,-0.933,
+Maniema,Lubutu,0.00033,0.00022,-0.585,
+Maniema,Kalima,0.00018,0.00020,0.152,
+Mongala,Lisala,0.00008,0.00018,1.170,
+Nord-Kivu,Biena,0.00023,0.00018,-0.354,
+Sud-Kivu,Miti Murhesa,0.00033,0.00017,-0.957,
+Sud-Kivu,Kimbi Lulenge,,0.00017,,Redacted
+Tshopo,Basoko,0.00007,0.00016,1.193,
+Nord-Kivu,Mweso,,0.00015,,Redacted
+Nord-Kivu,Kirotshe,0.00018,0.00014,-0.363,
+Kasaï Central,Lukonga,0.00015,0.00014,-0.100,
+Sud-Kivu,Ruzizi,0.00019,0.00014,-0.441,
+Kasaï,Kanzala,,0.00014,,Redacted
+Kongo Central,Gombe Matadi,,0.00014,,Redacted
+Bas-Uele,Buta,0.00104,0.00013,-1.585,
+Sud-Kivu,Kamituga,,0.00013,,Redacted
+Bas-Uele,Bondo,0.00015,0.00013,-0.206,
+Kasaï Central,Katoka,0.00017,0.00013,-0.387,
+Kinshasa,Ngaba,0.00029,0.00012,-1.273,
+Sud-Kivu,Idjwi,0.00013,0.00011,-0.241,
+Kinshasa,Bumbu,0.00009,0.00011,0.290,
+Kongo Central,Matadi,0.00017,0.00011,-0.628,
+Kinshasa,Biyela,0.00008,0.00011,0.459,
+Haut-Katanga,Kenya,,0.00010,,Redacted
+Haut-Katanga,Sakania,0.00011,0.00009,-0.290,
+Kasaï Central,Tshikaji,0.00006,0.00009,0.585,
+Haut-Katanga,Kipushi,0.00011,0.00009,-0.290,
+Haut-Katanga,Kampemba,0.00011,0.00009,-0.290,
+Nord-Kivu,Binza,0.00005,0.00009,0.848,
+Kasaï,Tshikapa,,0.00009,,Redacted
+Kasaï,Kalonda Ouest,,0.00008,,Redacted
+Kwilu,Kikwit Nord,,0.00008,,Redacted
+Kinshasa,Maluku 2,0.00005,0.00008,0.678,
+Kwango,Kenge,,0.00008,,Redacted
+Maniema,Punia,0.00008,0.00008,0,
+Sud-Kivu,Walungu,,0.00008,,Redacted
+Equateur,Wangata,0.00007,0.00008,0.193,
+Kasaï Oriental,Bipemba,0.00012,0.00008,-0.585,
+Kwilu,Lusanga,,0.00008,,Redacted
+Kasaï Oriental,Bonzola,0.00017,0.00007,-1.280,
+Equateur,Mbandaka,0.00009,0.00007,-0.363,
+Nord-Kivu,Kibua,0.00005,0.00007,0.485,
+Maindombe,Bolobo,,0.00007,,Redacted
+Kasaï Central,Kananga,,0.00007,,Redacted
+Sud-Kivu,Nyantende,0.00011,0.00007,-0.652,
+Kasaï Oriental,Nzaba,0.00007,0.00006,-0.222,
+Haut-Katanga,Kisanga,,0.00006,,Redacted
+Haut-Katanga,Kafubu,0.00007,0.00006,-0.222,
+Haut-Katanga,Kamalondo,,0.00006,,Redacted
+Bas-Uele,Aketi,,0.00006,,Redacted
+Sud-Kivu,Kaziba,0.00011,0.00006,-0.874,
+Nord-Kivu,Masisi,0.00020,0.00006,-1.585,
+Kongo Central,Massa,0.00009,0.00006,-0.585,
+Tshopo,Bengamisa,0.00007,0.00006,-0.222,
+Equateur,Bolenge,,0.00005,,Redacted
+Kwilu,Kikwit Sud,,0.00005,,Redacted
+Lualaba,Dilala,,0.00005,,Redacted
+Haut-Katanga,Ruashi,0.00011,0.00005,-1.138,
+Tshopo,Yahisuli,,0.00005,,Redacted
+Tshopo,Yahuma,,0.00005,,Redacted
+Sud-Kivu,Mubumbano,,,,Redacted
+Bas-Uele,Poko,0.00009,,,Redacted
+Mongala,Lolo,,,,Redacted
+Equateur,Makanza,0.00006,,,Redacted
+Tshopo,Yalimbongo,,,,Redacted
+Kwango,Boko,,,,Redacted
+Kwilu,Mosango,,,,Redacted
+Kongo Central,Kimpese,0.00005,,,Redacted
+Kasaï Oriental,Diulu,0.00008,,,Redacted
+Kinshasa,Kimbanseke,0.00008,,,Redacted
+Maniema,Alunguli,,,,Redacted
+Kongo Central,Kisantu,,,,Redacted
+Haut-Katanga,Pweto,,,,Redacted
+Equateur,Irebu,,,,Redacted
+Haut-Katanga,Likasi,0.00009,,,Redacted
+Lualaba,Fungurume,0.00007,,,Redacted
+Maniema,Kailo,,,,Redacted
+Haut-Katanga,Katuba,,,,Redacted
+Kwilu,Masi Manimba,,,,Redacted
+Equateur,Mampoko,,,,Redacted
+Kongo Central,Mbanza Ngungu,0.00007,,,Redacted
+Kasaï Oriental,Kansele,0.00007,,,Redacted
+Kongo Central,Nsona Mpangu,0.00007,,,Redacted
+Bas-Uele,Viadana,,,,Redacted
+Sud-Kivu,Kitutu,0,,,Redacted
+Kwilu,Mukedi,0,,,Redacted
+Kwilu,Bandundu,,,,Redacted
+Bas-Uele,Ganga,0.00007,,,Redacted
+Kwilu,Idiofa,,,,Redacted
+Tanganyika,Kabalo,,,,Redacted
+Sud-Kivu,Nyangezi,,,,Redacted
+Haut-Lomami,Mulongo,,,,Redacted
+Kongo Central,Kwilu Ngongo,,,,Redacted
+Sud-Ubangi,Gemena,,,,Redacted
+Haut-Katanga,Kapolowe,,,,Redacted
+Sud-Kivu,Nundu,0.00005,,,Redacted
+Sud-Kivu,Fizi,,,,Redacted
+Kongo Central,Sona Bata,,,,Redacted
+Tanganyika,Manono,,,,Redacted
+Lomami,Kabinda,,,,Redacted
+Haut-Katanga,Kambove,0.00005,,,Redacted
+Haut-Katanga,Panda,0.00008,,,Redacted
+Kongo Central,Boma,0.00011,,,Redacted
+Equateur,Lukolela,,,,Redacted
+Kasaï Oriental,Dibindi,,,,Redacted
+Maindombe,Kwamouth,,,,Redacted
+Sankuru,Lodja,,,,Redacted
+Tshopo,Opienge,,,,Redacted
+Tshopo,Yabaondo,,,,Redacted
+Nord-Ubangi,Gbadolite,,,,Redacted
+Kasaï Oriental,Kabeya Kamwanga,,,,Redacted
+Sankuru,Lusambo,0,,,Redacted
+Kongo Central,Vaku,,,,Redacted
+Haut-Katanga,Kikula,,,,Redacted
+Kongo Central,Boko Kivulu,,,,Redacted
+Kasaï,Kamwesha,,,,Redacted
+Kasaï Oriental,Lukelenge,,,,Redacted
+Maindombe,Yumbi,,,,Redacted
+Sud-Kivu,Kalole,0,,,Redacted
+Nord-Kivu,Katoyi,,,,Redacted
+Tanganyika,Kongolo,,,,Redacted
+Sud-Kivu,Lemera,,,,Redacted
+Lualaba,Lubudi,,,,Redacted
+Kongo Central,Nzanza,,,,Redacted
+Ituri,Adja,0.00005,,,Redacted
+Haut-Uele,Boma Mangbetu,0.00007,,,Redacted
+Maniema,Kabambare,,,,Redacted
+Kasaï Central,Katende,,,,Redacted
+Bas-Uele,Likati,,,,Redacted
+Sud-Kivu,Lulingu,,,,Redacted
+Kongo Central,Muanda,0.00007,,,Redacted
+Maindombe,Bokoro,,,,Redacted
+Kwilu,Bulungu,0,,,Redacted
+Kasaï Oriental,Tshishimbi,,,,Redacted
+Tshopo,Ubundu,,,,Redacted
+Kasaï Oriental,Bibanga,,,,Redacted
+Tanganyika,Nyunzu,,,,Redacted
+Sud-Kivu,Shabunda,,,,Redacted
+Haut-Katanga,Vangu,,,,Redacted
+Tshuapa,Boende,,,,Redacted
+Kongo Central,Boma Bungu,,,,Redacted
+Kongo Central,Inga,,,,Redacted
+Kasaï,Luebo,,,,Redacted
+Tanganyika,Mbulula,,,,Redacted
+Kwilu,Vanga,,,,Redacted
+Tshopo,Yaleko,,,,Redacted
+Haut-Lomami,Baka,0,,,Redacted
+Nord-Kivu,Birambizo,0,,,Redacted
+Sud-Ubangi,Budjala,,,,Redacted
+Lualaba,Bunkeya,0,,,Redacted
+Kasaï Oriental,Citenge,,,,Redacted
+Nord-Kivu,Itebero,0,,,Redacted
+Lomami,Kamana,,,,Redacted
+Kongo Central,Kangu,,,,Redacted
+Kasaï Oriental,Kasansa,,,,Redacted
+Maniema,Kibombo,0,,,Redacted
+Kongo Central,Lukula,,,,Redacted
+Kasaï Central,Mikalayi,,,,Redacted
+Haut-Katanga,Mitwaba,0,,,Redacted
+Tanganyika,Moba,,,,Redacted
+Tshuapa,Monkoto,0,,,Redacted
+Haut-Lomami,Mukanga,,,,Redacted
+Lomami,Mulumba,0,,,Redacted
+Sud-Kivu,Mulungu,,,,Redacted
+Maniema,Obokote,0,,,Redacted
+Haut-Lomami,Songa,0,,,Redacted
+Tanganyika,Ankoro,,,,Redacted
+Kasaï,Banga Lubaka,0,,,Redacted
+Kasaï Central,Bena Leka,0,,,Redacted
+Sud-Kivu,Bunyakiri,,,,Redacted
+Sud-Ubangi,Bwamanda,0,,,Redacted
+Kasaï Central,Demba,0,,,Redacted
+Maniema,Kampene,0,,,Redacted
+Haut-Lomami,Kaniama,0,,,Redacted
+Tanganyika,Kansimba,,,,Redacted
+Lualaba,Kapanga,0,,,Redacted
+Kwilu,Kikongo,0,,,Redacted
+Haut-Katanga,Kilwa,0,,,Redacted
+Lomami,Makota,0,,,Redacted
+Kasaï Oriental,Miabi,,,,Redacted
+Kasaï Central,Muetshi,0,,,Redacted
+Kasaï Oriental,Muya,,,,Redacted
+Kasaï Central,Ndesha,,,,Redacted
+Kasaï,Nyanga,0,,,Redacted
+Maniema,Samba,0,,,Redacted
+Kongo Central,Seke Banza,,,,Redacted
+Bas-Uele,Titule,,,,Redacted
+Kasaï Central,Tshikula,,,,Redacted
+Tshuapa,Wema,0,,,Redacted
+Bas-Uele,Ango,,0,,Redacted
+Kwilu,Bagata,,0,,Redacted
+Sud-Ubangi,Bangabola,0,0,,
+Maindombe,Banzow Moke,0,0,,
+Equateur,Basankusu,,0,,Redacted
+Tshuapa,Befale,0,0,,
+Sankuru,Bena Dibele,0,0,,
+Kasaï Central,Bena Tshadi,0,0,,
+Equateur,Bikoro,,0,,Redacted
+Bas-Uele,Bili,0,0,,
+Mongala,Binga,,0,,Redacted
+Sud-Ubangi,Bogosenubea,0,0,,
+Sud-Ubangi,Bokonzi,0,0,,
+Equateur,Bolomba,0,0,,
+Equateur,Bomongo,,0,,Redacted
+Mongala,Boso Manzi,,0,,Redacted
+Mongala,Boso Mondanda,,0,,Redacted
+Maindombe,Bosobe,,0,,Redacted
+Nord-Ubangi,Bosobolo,0,0,,
+Mongala,Bosondjo,,0,,Redacted
+Sud-Ubangi,Boto,0,0,,
+Haut-Lomami,Bukama,0,0,,
+Sud-Ubangi,Bulu,,0,,Redacted
+Tshuapa,Busanga,0,0,,
+Kasaï,Dekese,0,0,,
+Sankuru,Dikungu,0,0,,
+Lualaba,Dilolo,0,0,,
+Sankuru,Djalo Ndjeka,0,0,,
+Tshuapa,Djolu,0,0,,
+Kwilu,Djuma,0,0,,
+Haut-Uele,Doruma,,0,,Redacted
+Maniema,Ferekeni,,0,,Redacted
+Kwango,Feshi,0,0,,
+Kwilu,Gungu,0,0,,
+Sud-Kivu,Haut Plateau,0,0,,
+Kasaï,Ilebo,0,0,,
+Equateur,Ingende,0,0,,
+Maindombe,Inongo,0,0,,
+Kwilu,Ipamu,0,0,,
+Sud-Kivu,Itombwe,0,0,,
+Haut-Lomami,Kabondo Dianda,0,0,,
+Haut-Lomami,Kabongo,0,0,,
+Kwango,Kahemba,0,0,,
+Kwango,Kajiji,0,0,,
+Kasaï,Kakenge,0,0,,
+Lualaba,Kalamba,0,0,,
+Lomami,Kalambayi Kaban,0,0,,
+Lomami,Kalenda,0,0,,
+Lomami,Kalonda Est,0,0,,
+Sud-Kivu,Kalonge,0,0,,
+Haut-Lomami,Kamina,0,0,,
+Kasaï,Kamonia,0,0,,
+Lomami,Kanda Kanda,0,0,,
+Sud-Kivu,Kaniola,0,0,,
+Lualaba,Kanzenze,0,0,,
+Nord-Ubangi,Karawa,,0,,Redacted
+Lualaba,Kasaji,0,0,,
+Haut-Katanga,Kasenga,,0,,Redacted
+Haut-Katanga,Kashobwe,0,0,,
+Maniema,Kasongo,0,0,,
+Kwango,Kasongo Lunda,0,0,,
+Sankuru,Katako Kombe,0,0,,
+Haut-Lomami,Kayamba,0,0,,
+Tanganyika,Kiambi,0,0,,
+Nord-Kivu,Kibirizi,,0,,Redacted
+Kongo Central,Kibunzi,0,0,,
+Haut-Katanga,Kilela Balanda,0,0,,
+Kwango,Kimbao,0,0,,
+Kongo Central,Kimpangu,0,0,,
+Haut-Lomami,Kinda,0,0,,
+Kwilu,Kingandu,0,0,,
+Haut-Lomami,Kinkondja,0,0,,
+Kongo Central,Kinkonzi,0,0,,
+Maindombe,Kiri,0,0,,
+Kwango,Kisanji,0,0,,
+Kwango,Kitenda,0,0,,
+Haut-Lomami,Kitenge,0,0,,
+Kongo Central,Kitona,,0,,Redacted
+Kongo Central,Kizu,0,0,,
+Sankuru,Kole,0,0,,
+Kwilu,Koshibanda,0,0,,
+Kongo Central,Kuimba,0,0,,
+Maniema,Kunda,0,0,,
+Sud-Ubangi,Kungu,0,0,,
+Sud-Ubangi,Libenge,0,0,,
+Equateur,Lilanga Bobangi,0,0,,
+Tshuapa,Lingomo,0,0,,
+Nord-Ubangi,Loko,,0,,Redacted
+Sankuru,Lomela,0,0,,
+Equateur,Lotumbe,0,0,,
+Kasaï Central,Luambo,,0,,Redacted
+Kasaï Oriental,Lubilanji,0,0,,
+Kasaï Central,Luiza,0,0,,
+Haut-Katanga,Lukafu,0,0,,
+Lomami,Luputa,0,0,,
+Maniema,Lusangi,0,0,,
+Haut-Lomami,Malemba Nkulu,,0,,Redacted
+Kasaï,Mikope,0,0,,
+Sankuru,Minga,0,0,,
+Nord-Ubangi,Mobayi Mbongo,0,0,,
+Kwilu,Mokala,0,0,,
+Tshuapa,Mondombe,0,0,,
+Bas-Uele,Monga,0,0,,
+Equateur,Monieka,0,0,,
+Kasaï,Mushenge,0,0,,
+Maindombe,Mushie,0,0,,
+Kasaï,Mutena,0,0,,
+Lualaba,Mutshatsha,0,0,,
+Kasaï,Mweka,0,0,,
+Kwango,Mwela Lembwa,0,0,,
+Lomami,Mweneditu,0,0,,
+Sud-Ubangi,Ndage,0,0,,
+Kongo Central,Ngidinga,0,0,,
+Maindombe,Nioki,0,0,,
+Kongo Central,Nselo,0,0,,
+Maindombe,Ntandembelo,,0,,Redacted
+Tshopo,Opala,,0,,Redacted
+Maindombe,Oshwe,0,0,,
+Sankuru,Ototo,0,0,,
+Maniema,Pangi,0,0,,
+Sankuru,Pania Mutombo,0,0,,
+Kwango,Panzi,0,0,,
+Kwilu,Pay Kongila,0,0,,
+Mongala,Pimu,0,0,,
+Nord-Kivu,Pinga,,0,,Redacted
+Kwango,Popokabaka,0,0,,
+Lualaba,Sandoa,0,0,,
+Maniema,Saramabila,,0,,Redacted
+Kwilu,Sia,0,0,,
+Sud-Ubangi,Tandala,0,0,,
+Kwango,Tembo,0,0,,
+Kongo Central,Tshela,0,0,,
+Kasaï Oriental,Tshilenge,0,0,,
+Sankuru,Tshumbe,0,0,,
+Maniema,Tunda,0,0,,
+Sankuru,Vanga Kete,0,0,,
+Kwango,Wamba Lwadi,0,0,,
+Nord-Ubangi,Wapinda,0,0,,
+Sankuru,Wembo Nyama,,0,,Redacted
+Lomami,Wikong,0,0,,
+Nord-Ubangi,Yakoma,0,0,,
+Mongala,Yambuku,0,0,,
+Kwilu,Yasa Bonga,0,0,,
+Sud-Ubangi,Zongo,,0,,Redacted
+Tshopo,Yakusu,,,,No data
+Kasaï Central,Ndekesha,,,,No data
+Nord-Ubangi,Abuzi,,,,No data
+Tshopo,Basali,,,,No data
+Nord-Ubangi,Bili,,,,No data
+Kasaï Central,Bilomba,,,,No data
+Kasaï Central,Bobozo,,,,No data
+Tshuapa,Bokungu,,,,No data
+Sud-Ubangi,Bominenge,,,,No data
+Mongala,Bongandanga,,,,No data
+Kasaï,Bulape,,,,No data
+Mongala,Bumba,,,,No data
+Kasaï Central,Bunkonde,,,,No data
+Nord-Ubangi,Businga,,,,No data
+Haut-Lomami,Butumba,,,,No data
+Kasaï Oriental,Cilundu,,,,No data
+Kasaï Central,Dibaya,,,,No data
+Equateur,Djombo,,,,No data
+Equateur,Iboko,,,,No data
+Tshuapa,Ikela,,,,No data
+Ituri,Jiba,,,,No data
+Lualaba,Kafakumba,,,,No data
+Kasaï Central,Kalomba,,,,No data
+Lomami,Kamiji,,,,No data
+Kwilu,Kimputu,,,,No data
+Kongo Central,Kimvula,,,,No data
+Kasaï,Kitangwa,,,,No data
+Haut-Katanga,Kowe,,,,No data
+Ituri,Linga,,,,No data
+Tshopo,Lowa,,,,No data
+Lualaba,Lualaba,,,,No data
+Lomami,Lubao,,,,No data
+Kasaï Central,Lubondaie,,,,No data
+Kasaï Central,Lubunga,,,,No data
+Lomami,Ludimbi Lukula,,,,No data
+Kongo Central,Luozi,,,,No data
+Haut-Lomami,Lwamba,,,,No data
+Ituri,Mangala,,,,No data
+Kongo Central,Mangembo,,,,No data
+Kasaï Central,Masuika,,,,No data
+Sud-Ubangi,Mawuya,,,,No data
+Sud-Ubangi,Mbaya,,,,No data
+Maindombe,Mimia,,,,No data
+Sud-Kivu,Minembwe,,,,No data
+Kwilu,Moanza,,,,No data
+Tshuapa,Mompono,,,,No data
+Kasaï Oriental,Mpokolo,,,,No data
+Haut-Katanga,Mufunga Sampwe,,,,No data
+Kasaï Oriental,Mukumbi,,,,No data
+Kwilu,Mungindu,,,,No data
+Kasaï Central,Mutoto,,,,No data
+Sud-Kivu,Mwenga,,,,No data
+Lomami,NGandajika,,,,No data
+Kasaï,Ndjoko Mpunda,,,,No data
+Equateur,Ntondo,,,,No data
+Sankuru,Omendjadi,,,,No data
+Maindombe,Pendjwa,,,,No data
+Nord-Kivu,Rwanguba,,,,No data
+Kasaï Central,Tshibala,,,,No data
+Lomami,Tshofa,,,,No data
+Sankuru,Tshudi Loto,,,,No data
+Nord-Kivu,Vuhovi,,,,No data
+Nord-Ubangi,Wasolo,,,,No data
+Tshuapa,Yalifafu,,,,No data
+Mongala,Yamongili,,,,No data
+Kasaï Central,Yangala,,,,No data
+Ituri,Bunia,,,,Origin
+Ituri,Rwampara,,,,Origin
+Ituri,Mongbwalu,,,,Origin
+Ituri,Nyankunde,,,,Origin

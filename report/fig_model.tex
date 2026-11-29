@@ -1,0 +1,97 @@
+% Figure 1 (model), drawn natively in TikZ/pgfplots. Kernel parameters: 2026 outbreak, GHS-POP map, S0 and S1 fits (data/e4/fits_2026_S0.json, fits_2026_S1.json):
+% exponential D = 45 min; power law D = 143 min, g = 6.14.
+\definecolor{mS}{HTML}{EFEEEA}
+\definecolor{mE}{HTML}{FDE3D3}
+\definecolor{mI}{HTML}{86B6EF}
+\definecolor{mBlue}{HTML}{1C5CAB}
+\definecolor{mLight}{HTML}{CDE2FB}
+\definecolor{mOrange}{HTML}{EB6834}
+\definecolor{mInk}{HTML}{52514E}
+\newcommand{\chg}[1]{\textcolor{mBlue}{#1}}
+\newcommand{\panel}[2]{\noindent{\raggedright\textbf{#1}\quad\textbf{#2}\par}\smallskip}
+
+\begin{minipage}[t]{0.63\textwidth}
+\panel{A}{Within each health zone}
+\centering
+\begin{tikzpicture}[
+    >=Stealth, font=\small,
+    stage/.style={draw=black!30, rounded corners=2pt, minimum width=0.95cm, minimum height=0.75cm},
+    ar/.style={->, thick, mInk}]
+  \node[stage, fill=mS] (S) at (0,0) {$S$};
+  \node[stage, fill=mE] (E1) at (1.7,0) {$E_1$};
+  \node[stage, fill=mE] (E2) at (3.0,0) {$E_2$};
+  \node[stage, fill=mI] (I1) at (4.6,0) {$I_1$};
+  \node[stage, fill=mI] (I2) at (5.9,0) {$I_2$};
+  \node[stage, fill=mS] (R) at (7.5,0) {$R$};
+  \draw[ar] (S) -- node[above=1pt, font=\footnotesize, text=black] {$\lambda_i(t)$} (E1);
+  \draw[ar] (E1) -- (E2); \draw[ar] (E2) -- (I1); \draw[ar] (I1) -- (I2); \draw[ar] (I2) -- (R);
+  \node[font=\footnotesize, text=mInk, above=2pt] at ($(E1.north)!0.5!(E2.north)$) [align=center] {latent\\mean 9.4\,d};
+  \node[font=\footnotesize, text=mInk, above=2pt] at ($(I1.north)!0.5!(I2.north)$) [align=center] {infectious\\mean 7.9\,d};
+  \node[draw=mBlue, rounded corners=2pt, font=\footnotesize, align=center, inner sep=4pt]
+       (obs) at (4.6,-1.35) {reported cases $\sim$ NegBin($\rho\,\cdot$ onsets, $k$), $\rho = 0.5$};
+  \draw[->, thick, mBlue] (I1.south) -- (I1.south |- obs.north);
+  \node[font=\footnotesize, text=mInk, anchor=north, align=center] at (3.75,-1.95)
+       {\lambdanote{}$R(t) = 7.9\,\beta(t)$, one value per 56 days\\generation interval 15.3\,d};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\panel{B}{Between zones}
+\centering
+\begin{tikzpicture}[>=Stealth, font=\footnotesize,
+    zone/.style={circle, draw=mBlue, fill=mLight, thick}]
+  \node[zone, fill=mI, minimum size=1.25cm] (hub) at (0,0) {origin};
+  \node[zone, minimum size=0.75cm] (a) at (1.9,1.0) {};
+  \node[zone, minimum size=0.95cm] (b) at (2.0,-0.55) {};
+  \node[zone, minimum size=0.55cm] (c) at (-0.45,-1.55) {};
+  \node[zone, minimum size=0.45cm] (far) at (3.1,-1.95) {};
+  \draw[->, thick, mInk] (hub) to[bend left=15] (a);
+  \draw[->, very thick, mInk] (hub) to[bend right=8] (b);
+  \draw[->, mInk] (hub) to[bend right=10] (c);
+  \draw[->, thick, dashed, mOrange] (hub) to[bend right=35] (far);
+  \node[anchor=west, align=left] at (-0.7,1.65) {gravity: $P_{ij} \propto (N_i/\bar N)^{a} K(\tau_{ij})$};
+  \node[anchor=north, text=mOrange, align=center] at (1.6,-2.3) {phone data: long trips (S3, S4)};
+\end{tikzpicture}
+\end{minipage}
+
+\bigskip
+\begin{minipage}[t]{0.35\textwidth}
+\panel{C}{Fitted kernels (2026)}
+\centering
+\begin{tikzpicture}
+  \begin{semilogyaxis}[
+      width=0.92\linewidth, height=5.6cm,
+      xmin=0, xmax=2000, ymin=1e-8, ymax=1.5,
+      xlabel={road travel time $\tau$ (min)}, ylabel={kernel $K(\tau)$},
+      label style={font=\footnotesize}, tick label style={font=\scriptsize},
+      ytick={1e-8,1e-6,1e-4,1e-2,1},
+      grid=major, grid style={black!10}, axis line style={black!40},
+      legend style={draw=none, font=\scriptsize, at={(0.98,0.98)}, anchor=north east, fill=none},
+      legend cell align=left]
+    \addplot[black, thick, domain=0:830, samples=60] {exp(-x/45)};
+    \addlegendentry{exponential}
+    \addplot[mBlue, thick, dashed, domain=0:2000, samples=120] {(1+x/143)^(-6.14)};
+    \addlegendentry{power law}
+  \end{semilogyaxis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.62\textwidth}
+\panel{D}{Model structures}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l l l l l@{}}
+\toprule
+ & Kernel & Importations & Cohort outflow & Extra \\
+\midrule
+S0 & exponential & uniform & gravity & --- \\
+S1 & \chg{power law} & uniform & gravity & $g$ \\
+S2 & power law & \chg{$\propto (N_i/\bar N)^{b}$} & gravity & $g, b$ \\
+S3 & power law & $\propto (N_i/\bar N)^{b}$ & \chg{phone shares} & $g, b$ \\
+S4 & power law & $\propto (N_i/\bar N)^{b}$ & \chg{$(1-w)\,$gravity$\,+\,w\,$phone} & $g, b, w$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.95\linewidth}{\scriptsize\color{mInk} Blue: changed relative to the previous row. All structures share the SEIR stages, $R$ per 56-day block, and $m$, $a$, $D$, $k$.}
+\end{minipage}

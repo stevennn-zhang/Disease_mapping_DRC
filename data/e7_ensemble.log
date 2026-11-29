@@ -1,0 +1,74 @@
+phone-fitted combination weights: official_2019 0.87, worldpop_1km_2019 0.00, worldpop_constrained_2020 0.13, ghs_pop_2020 0.00, meta_hrsl_2020 0.00, worldpop_bottomup_2023 0.00
+in-sample combinations fitted (510s)
+all candidates fitted (861s)
+simulations done (1018s)
+
+=============== 2018 outbreak ===============
+  structure S0: best single map official_2019; the other outbreak's best single map ("winner_other") = ghs_pop_2020
+    candidate                  logL vs best single  P(> best single)  P(> all singles, resampled)  forecast rho   Brier
+    official_2019                             +0.0              0.00                         0.50          0.70   0.051
+    worldpop_1km_2019                         -9.1              0.26                         0.02          0.69   0.067
+    worldpop_constrained_2020                 -2.8              0.43                         0.34          0.68   0.066
+    ghs_pop_2020                              -5.9              0.32                         0.04          0.69   0.064 <- winner_other
+    meta_hrsl_2020                            -6.0              0.34                         0.01          0.69   0.065
+    worldpop_bottomup_2023                    -7.0              0.23                         0.09          0.67   0.059
+    geo_mean                                  -1.6              0.45                         0.15          0.68   0.064
+    arith_mean                                -3.3              0.39                         0.03          0.68   0.065
+    median                                    -5.8              0.33                         0.00          0.69   0.064
+    combo_insample                            +9.3              0.94                         0.80          0.68   0.051 (AIC -8.7)
+    combo_cross                               -4.2              0.36                         0.08          0.68   0.062
+    combo_phone                               +7.1              0.97                         0.73          0.70   0.048
+    forecast average (6 maps)                                                                              0.68   0.061
+    in-sample combination weights: official_2019 0.74, worldpop_1km_2019 0.00, worldpop_constrained_2020 0.26, ghs_pop_2020 0.00, meta_hrsl_2020 0.00, worldpop_bottomup_2023 0.00
+  structure S3: best single map official_2019; the other outbreak's best single map ("winner_other") = ghs_pop_2020
+    candidate                  logL vs best single  P(> best single)  P(> all singles, resampled)  forecast rho   Brier
+    official_2019                             +0.0              0.00                         0.65          0.71   0.051
+    worldpop_1km_2019                        -15.2              0.17                         0.05          0.71   0.067
+    worldpop_constrained_2020                -12.9              0.18                         0.10          0.71   0.064
+    ghs_pop_2020                             -12.5              0.16                         0.01          0.71   0.066 <- winner_other
+    meta_hrsl_2020                           -14.5              0.16                         0.01          0.72   0.061
+    worldpop_bottomup_2023                    -4.1              0.25                         0.18          0.73   0.050
+    geo_mean                                 -10.2              0.20                         0.07          0.70   0.063
+    arith_mean                               -11.3              0.18                         0.02          0.71   0.061
+    median                                   -13.7              0.16                         0.00          0.71   0.062
+    combo_insample                            +1.8              0.77                         0.59          0.71   0.054 (AIC +6.3)
+    combo_cross                               -8.2              0.17                         0.03          0.70   0.061
+    combo_phone                               +1.6              0.73                         0.56          0.70   0.055
+    forecast average (6 maps)                                                                              0.71   0.059
+    in-sample combination weights: official_2019 0.74, worldpop_1km_2019 0.00, worldpop_constrained_2020 0.12, ghs_pop_2020 0.00, meta_hrsl_2020 0.00, worldpop_bottomup_2023 0.14
+
+=============== 2026 outbreak ===============
+  structure S0: best single map ghs_pop_2020; the other outbreak's best single map ("winner_other") = official_2019
+    candidate                  logL vs best single  P(> best single)  P(> all singles, resampled)  forecast rho   Brier
+    official_2019                             -3.6              0.14                         0.04          0.68   0.173 <- winner_other
+    worldpop_1km_2019                         -3.6              0.15                         0.04          0.69   0.171
+    worldpop_constrained_2020                 -2.8              0.15                         0.01          0.69   0.170
+    ghs_pop_2020                              +0.0              0.00                         0.58          0.70   0.173
+    meta_hrsl_2020                            -2.2              0.18                         0.05          0.69   0.175
+    worldpop_bottomup_2023                    -1.6              0.33                         0.28          0.69   0.175
+    geo_mean                                  -2.3              0.12                         0.00          0.69   0.172
+    arith_mean                                -2.4              0.13                         0.00          0.70   0.174
+    median                                    -2.6              0.12                         0.00          0.69   0.171
+    combo_insample                            -0.1              0.45                         0.23          0.68   0.176 (AIC +10.3)
+    combo_cross                               -3.3              0.12                         0.00          0.68   0.174
+    combo_phone                               -3.4              0.13                         0.00          0.69   0.173
+    forecast average (6 maps)                                                                              0.69   0.172
+    in-sample combination weights: official_2019 0.00, worldpop_1km_2019 0.00, worldpop_constrained_2020 0.00, ghs_pop_2020 0.69, meta_hrsl_2020 0.00, worldpop_bottomup_2023 0.31
+  structure S3: best single map ghs_pop_2020; the other outbreak's best single map ("winner_other") = official_2019
+    candidate                  logL vs best single  P(> best single)  P(> all singles, resampled)  forecast rho   Brier
+    official_2019                             -2.7              0.32                         0.17          0.71   0.125 <- winner_other
+    worldpop_1km_2019                         -2.3              0.32                         0.03          0.72   0.127
+    worldpop_constrained_2020                 -2.2              0.30                         0.00          0.70   0.130
+    ghs_pop_2020                              +0.0              0.00                         0.48          0.71   0.133
+    meta_hrsl_2020                            -1.8              0.32                         0.04          0.70   0.132
+    worldpop_bottomup_2023                    -0.9              0.40                         0.28          0.71   0.133
+    geo_mean                                  -1.9              0.28                         0.00          0.69   0.134
+    arith_mean                                -1.6              0.27                         0.01          0.69   0.135
+    median                                    -2.0              0.29                         0.00          0.71   0.133
+    combo_insample                            +0.3              0.55                         0.35          0.69   0.136 (AIC +9.4)
+    combo_cross                               -2.6              0.30                         0.01          0.70   0.130
+    combo_phone                               -2.7              0.31                         0.01          0.72   0.129
+    forecast average (6 maps)                                                                              0.72   0.129
+    in-sample combination weights: official_2019 0.00, worldpop_1km_2019 0.00, worldpop_constrained_2020 0.00, ghs_pop_2020 0.53, meta_hrsl_2020 0.00, worldpop_bottomup_2023 0.47
+
+saved data/e7/summary.json (1018s)

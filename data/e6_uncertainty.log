@@ -1,0 +1,154 @@
+=============== 2018 (104 zones) — (a) zone bootstrap, B=2000; median [90% interval] ===============
+  S0: log-likelihood minus best map (official_2019); P(ranked first)
+    official_2019                +0.0 [  +0.0,   +0.0]   P(first) 0.50
+    worldpop_1km_2019            -8.3 [ -34.3,  +11.5]   P(first) 0.02
+    worldpop_constrained_2020    -2.1 [ -27.1,  +18.7]   P(first) 0.33
+    ghs_pop_2020                 -5.7 [ -26.8,  +13.7]   P(first) 0.04
+    meta_hrsl_2020               -5.5 [ -30.9,  +15.7]   P(first) 0.01
+    worldpop_bottomup_2023       -7.6 [ -22.8,   +7.8]   P(first) 0.06
+    ours_embeddings             -13.8 [ -37.9,   +7.5]   P(first) 0.00
+    ours_covariates              -8.8 [ -25.2,   +7.2]   P(first) 0.02
+    ours_combined               -12.2 [ -34.1,   +8.1]   P(first) 0.02
+    equal                       -19.3 [ -46.6,   +3.4]   P(first) 0.00
+    map effect (best - worst map, ours_embeddings):  +13.8 [  -7.5,  +37.9];  best map - equal:  +19.3 [  -3.4,  +46.6]
+  S1: log-likelihood minus best map (official_2019); P(ranked first)
+    official_2019                +0.0 [  +0.0,   +0.0]   P(first) 0.56
+    worldpop_1km_2019           -10.5 [ -36.8,   +8.4]   P(first) 0.02
+    worldpop_constrained_2020    -5.1 [ -30.1,  +14.2]   P(first) 0.22
+    ghs_pop_2020                 -7.6 [ -29.4,  +10.4]   P(first) 0.03
+    meta_hrsl_2020               -8.1 [ -33.3,  +11.8]   P(first) 0.01
+    worldpop_bottomup_2023       -8.1 [ -22.3,   +6.7]   P(first) 0.03
+    ours_embeddings             -11.9 [ -36.1,   +9.8]   P(first) 0.01
+    ours_covariates              -7.2 [ -23.4,   +8.8]   P(first) 0.07
+    ours_combined                -9.4 [ -31.0,  +10.8]   P(first) 0.05
+    equal                       -18.8 [ -46.5,   +3.5]   P(first) 0.00
+    map effect (best - worst map, ours_embeddings):  +11.9 [  -9.8,  +36.1];  best map - equal:  +18.8 [  -3.5,  +46.5]
+  S2: log-likelihood minus best map (official_2019); P(ranked first)
+    official_2019                +0.0 [  +0.0,   +0.0]   P(first) 0.56
+    worldpop_1km_2019           -10.5 [ -36.8,   +8.4]   P(first) 0.02
+    worldpop_constrained_2020    -5.1 [ -30.1,  +14.2]   P(first) 0.22
+    ghs_pop_2020                 -7.6 [ -29.4,  +10.4]   P(first) 0.03
+    meta_hrsl_2020               -8.1 [ -33.4,  +11.8]   P(first) 0.01
+    worldpop_bottomup_2023       -8.1 [ -22.3,   +6.7]   P(first) 0.03
+    ours_embeddings             -11.9 [ -36.1,   +9.8]   P(first) 0.01
+    ours_covariates              -7.2 [ -23.4,   +8.8]   P(first) 0.07
+    ours_combined                -9.4 [ -31.0,  +10.8]   P(first) 0.05
+    equal                       -18.8 [ -46.5,   +3.5]   P(first) 0.00
+    map effect (best - worst map, ours_embeddings):  +11.9 [  -9.8,  +36.1];  best map - equal:  +18.8 [  -3.5,  +46.5]
+  S3: log-likelihood minus best map (official_2019); P(ranked first)
+    official_2019                +0.0 [  +0.0,   +0.0]   P(first) 0.65
+    worldpop_1km_2019           -13.8 [ -43.9,   +5.8]   P(first) 0.01
+    worldpop_constrained_2020   -11.2 [ -39.5,   +6.7]   P(first) 0.09
+    ghs_pop_2020                -11.2 [ -35.8,   +5.1]   P(first) 0.01
+    meta_hrsl_2020              -13.1 [ -41.7,   +6.0]   P(first) 0.00
+    worldpop_bottomup_2023       -4.1 [ -13.7,   +4.9]   P(first) 0.10
+    ours_embeddings             -13.6 [ -39.1,   +5.7]   P(first) 0.01
+    ours_covariates              -7.4 [ -21.5,   +5.6]   P(first) 0.05
+    ours_combined                -9.6 [ -31.9,   +7.9]   P(first) 0.10
+    equal                       -16.1 [ -44.9,   +3.3]   P(first) 0.00
+    map effect (best - worst map, worldpop_1km_2019):  +13.8 [  -5.8,  +43.9];  best map - equal:  +16.1 [  -3.3,  +44.9]
+  structure gain S1 vs S0 (best maps):   -2.9 [  -8.6,   +2.5]  P(>0) 0.19
+  structure gain S2 vs S0 (best maps):   -2.9 [  -8.6,   +2.5]  P(>0) 0.19
+  structure gain S3 vs S0 (best maps):   -2.9 [ -31.4,  +26.9]  P(>0) 0.43
+=============== 2026 (178 zones) — (a) zone bootstrap, B=2000; median [90% interval] ===============
+  S0: log-likelihood minus best map (ours_embeddings); P(ranked first)
+    official_2019                -5.5 [ -15.8,   +5.1]   P(first) 0.01
+    worldpop_1km_2019            -5.5 [ -15.6,   +5.0]   P(first) 0.01
+    worldpop_constrained_2020    -4.8 [ -14.8,   +6.0]   P(first) 0.00
+    ghs_pop_2020                 -1.8 [ -13.1,   +9.8]   P(first) 0.31
+    meta_hrsl_2020               -4.1 [ -14.2,   +6.7]   P(first) 0.02
+    worldpop_bottomup_2023       -3.4 [ -11.2,   +4.5]   P(first) 0.03
+    ours_embeddings              +0.0 [  +0.0,   +0.0]   P(first) 0.46
+    ours_covariates              -3.7 [ -10.4,   +3.8]   P(first) 0.01
+    ours_combined                -2.2 [  -7.5,   +4.1]   P(first) 0.14
+    equal                        -6.3 [ -17.5,   +5.3]   P(first) 0.00
+    map effect (best - worst map, worldpop_1km_2019):   +5.5 [  -5.0,  +15.6];  best map - equal:   +6.3 [  -5.3,  +17.5]
+  S1: log-likelihood minus best map (ours_embeddings); P(ranked first)
+    official_2019                -6.7 [ -18.0,   +4.4]   P(first) 0.01
+    worldpop_1km_2019            -6.9 [ -17.7,   +4.4]   P(first) 0.01
+    worldpop_constrained_2020    -5.9 [ -17.1,   +5.6]   P(first) 0.00
+    ghs_pop_2020                 -2.8 [ -14.9,   +9.8]   P(first) 0.28
+    meta_hrsl_2020               -5.4 [ -16.7,   +6.4]   P(first) 0.01
+    worldpop_bottomup_2023       -3.7 [ -12.2,   +4.4]   P(first) 0.07
+    ours_embeddings              +0.0 [  +0.0,   +0.0]   P(first) 0.50
+    ours_covariates              -4.1 [ -10.3,   +2.5]   P(first) 0.01
+    ours_combined                -2.6 [  -7.4,   +2.9]   P(first) 0.10
+    equal                        -8.0 [ -20.3,   +4.8]   P(first) 0.00
+    map effect (best - worst map, worldpop_1km_2019):   +6.9 [  -4.4,  +17.7];  best map - equal:   +8.0 [  -4.8,  +20.3]
+  S2: log-likelihood minus best map (ours_embeddings); P(ranked first)
+    official_2019                -6.7 [ -18.0,   +4.4]   P(first) 0.01
+    worldpop_1km_2019            -6.9 [ -17.7,   +4.4]   P(first) 0.01
+    worldpop_constrained_2020    -5.9 [ -17.1,   +5.6]   P(first) 0.00
+    ghs_pop_2020                 -2.8 [ -14.9,   +9.8]   P(first) 0.28
+    meta_hrsl_2020               -5.4 [ -16.7,   +6.4]   P(first) 0.01
+    worldpop_bottomup_2023       -3.7 [ -12.2,   +4.4]   P(first) 0.07
+    ours_embeddings              +0.0 [  +0.0,   +0.0]   P(first) 0.50
+    ours_covariates              -4.1 [ -10.3,   +2.5]   P(first) 0.01
+    ours_combined                -2.6 [  -7.4,   +2.9]   P(first) 0.10
+    equal                        -8.0 [ -20.3,   +4.8]   P(first) 0.00
+    map effect (best - worst map, worldpop_1km_2019):   +6.9 [  -4.4,  +17.7];  best map - equal:   +8.0 [  -4.8,  +20.3]
+  S3: log-likelihood minus best map (ours_combined); P(ranked first)
+    official_2019               -15.2 [ -30.2,   -0.4]   P(first) 0.01
+    worldpop_1km_2019           -14.9 [ -29.1,   -0.8]   P(first) 0.00
+    worldpop_constrained_2020   -14.9 [ -29.1,   -0.5]   P(first) 0.00
+    ghs_pop_2020                -12.7 [ -27.3,   +2.4]   P(first) 0.04
+    meta_hrsl_2020              -14.3 [ -28.8,   -0.2]   P(first) 0.00
+    worldpop_bottomup_2023      -13.8 [ -25.5,   -1.4]   P(first) 0.00
+    ours_embeddings              -0.8 [  -6.9,   +5.2]   P(first) 0.37
+    ours_covariates             -12.1 [ -22.6,   -1.7]   P(first) 0.00
+    ours_combined                +0.0 [  +0.0,   +0.0]   P(first) 0.57
+    equal                       -15.4 [ -30.2,   -0.6]   P(first) 0.00
+    map effect (best - worst map, official_2019):  +15.2 [  +0.4,  +30.2];  best map - equal:  +15.4 [  +0.6,  +30.2]
+  structure gain S1 vs S0 (best maps):   +2.5 [  -1.7,   +6.8]  P(>0) 0.84
+  structure gain S2 vs S0 (best maps):   +2.5 [  -1.7,   +6.8]  P(>0) 0.84
+  structure gain S3 vs S0 (best maps):  +21.3 [  -3.6,  +44.6]  P(>0) 0.92
+
+=============== (c) phone test, destination zones resampled (B=200) ===============
+  kernel=exp: cross-entropy minus official (x1000; >0 = worse than official); P(best map)
+    official_2019                +0.0 [  +0.0,   +0.0]   P(best) 0.34
+    worldpop_1km_2019           +47.4 [-161.5, +254.4]   P(best) 0.03
+    worldpop_constrained_2020    +1.7 [-244.7, +233.3]   P(best) 0.14
+    ghs_pop_2020                +22.7 [-268.5, +275.2]   P(best) 0.23
+    meta_hrsl_2020               +6.7 [-226.9, +226.5]   P(best) 0.08
+    worldpop_bottomup_2023      +31.8 [ -71.2, +140.0]   P(best) 0.10
+    ours_embeddings             +36.3 [ -45.7, +162.6]   P(best) 0.03
+    ours_covariates             +47.5 [ -46.7, +153.8]   P(best) 0.04
+    ours_combined               +45.3 [ -44.3, +151.7]   P(best) 0.02
+    equal                       +92.6 [ +26.9, +220.5]   P(best) 0.00
+  kernel=power: cross-entropy minus official (x1000; >0 = worse than official); P(best map)
+    official_2019                +0.0 [  +0.0,   +0.0]   P(best) 0.47
+    worldpop_1km_2019           +73.8 [-153.9, +276.3]   P(best) 0.03
+    worldpop_constrained_2020   +55.6 [-262.2, +242.4]   P(best) 0.17
+    ghs_pop_2020                +75.2 [-244.7, +327.0]   P(best) 0.16
+    meta_hrsl_2020              +69.4 [-223.0, +239.0]   P(best) 0.01
+    worldpop_bottomup_2023      +43.3 [ -53.0, +196.5]   P(best) 0.10
+    ours_embeddings             +46.7 [ -42.1, +195.8]   P(best) 0.03
+    ours_covariates             +54.5 [ -37.6, +212.2]   P(best) 0.01
+    ours_combined               +58.9 [ -27.3, +190.6]   P(best) 0.03
+    equal                      +124.1 [ +27.3, +280.1]   P(best) 0.00
+
+=============== (b) refit bootstrap, S0, B=200 (each map refitted on resampled zones) ===============
+  2018: log-likelihood minus official_2019 (refitted); P(first)
+    official_2019                +0.0 [  +0.0,   +0.0]   P(first) 0.46
+    worldpop_1km_2019            -7.9 [ -37.7,   +8.2]   P(first) 0.01
+    worldpop_constrained_2020    -3.0 [ -31.7,  +15.3]   P(first) 0.28
+    ghs_pop_2020                 -5.2 [ -32.2,  +10.1]   P(first) 0.04
+    meta_hrsl_2020               -5.6 [ -36.5,  +12.6]   P(first) 0.02
+    worldpop_bottomup_2023       -5.9 [ -26.1,   +6.8]   P(first) 0.11
+    ours_embeddings             -11.8 [ -42.6,   +4.3]   P(first) 0.01
+    ours_covariates              -7.3 [ -28.6,   +5.9]   P(first) 0.04
+    ours_combined               -11.3 [ -37.5,   +5.2]   P(first) 0.04
+    equal                       -19.0 [ -54.0,   -2.8]   P(first) 0.00
+  2026: log-likelihood minus ours_embeddings (refitted); P(first)
+    official_2019                -3.6 [ -20.6,   +2.4]   P(first) 0.05
+    worldpop_1km_2019            -4.4 [ -21.6,   +3.3]   P(first) 0.03
+    worldpop_constrained_2020    -3.6 [ -19.4,   +4.9]   P(first) 0.01
+    ghs_pop_2020                 -1.4 [ -15.9,  +10.0]   P(first) 0.23
+    meta_hrsl_2020               -3.2 [ -18.7,   +5.6]   P(first) 0.04
+    worldpop_bottomup_2023       -2.4 [ -13.1,   +4.4]   P(first) 0.07
+    ours_embeddings              +0.0 [  +0.0,   +0.0]   P(first) 0.34
+    ours_covariates              -2.2 [ -11.7,   +4.4]   P(first) 0.07
+    ours_combined                -1.3 [  -8.9,   +3.3]   P(first) 0.17
+    equal                        -7.0 [ -25.4,   -0.4]   P(first) 0.00
+
+saved data/e6_boot.json

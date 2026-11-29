@@ -1,0 +1,6 @@
+2026: observed LR 48.3, w 0.35
+   zone bootstrap (refit, B=500): LR* median 46.9, 5th pct 21.1; share with LR* < 1: 0.000; w 90% [0.06, 0.84]
+   permutation of phone shares (B=500): null LR median -0.3, 95th pct 2.1, max 7.8; p = 0.0020
+2018: observed LR 12.8, w 0.39
+   zone bootstrap (refit, B=500): LR* median 11.5, 5th pct 2.3; share with LR* < 1: 0.028; w 90% [0.04, 0.62]
+   permutation of phone shares (B=500): null LR median -0.0, 95th pct 4.0, max 10.2; p = 0.0020

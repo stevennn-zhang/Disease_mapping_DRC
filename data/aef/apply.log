@@ -1,0 +1,20 @@
+zone_pop.csv (features 2018): 104 zones, 7353702 pixels, pixel area / zone area 1.001, covariates missing for 0.0002; zones without pixels: 0
+  ours_embeddings: unscaled total 28.6 M (official 22.3 M) -> rescaled
+  ours_covariates: unscaled total 19.1 M (official 22.3 M) -> rescaled
+  ours_combined: unscaled total 20.7 M (official 22.3 M) -> rescaled
+  SD of log ratio of zone shares between maps (0.1 ~ 10% typical disagreement):
+                 official_2019  worldpop_1km_2019  worldpop_constrained_2020  ghs_pop_2020  meta_hrsl_2020  worldpop_bottomup_2023  ours_embeddings  ours_covariates  ours_combined
+ours_embeddings           0.80               0.87                       0.85          1.01            0.86                    0.85             0.00             0.42           0.34
+ours_covariates           0.61               0.68                       0.66          0.75            0.66                    0.51             0.42             0.00           0.35
+ours_combined             0.72               0.80                       0.80          0.92            0.80                    0.76             0.34             0.35           0.00 
+
+zone_pop_2026.csv (features 2025): 178 zones, 28717549 pixels, pixel area / zone area 1.000, covariates missing for 0.0008; zones without pixels: 0
+  ours_embeddings: unscaled total 34.8 M (official 32.7 M) -> rescaled
+  ours_covariates: unscaled total 41.2 M (official 32.7 M) -> rescaled
+  ours_combined: unscaled total 34.1 M (official 32.7 M) -> rescaled
+  SD of log ratio of zone shares between maps (0.1 ~ 10% typical disagreement):
+                 official_2019  worldpop_1km_2019  worldpop_constrained_2020  ghs_pop_2020  meta_hrsl_2020  worldpop_bottomup_2023  ours_embeddings  ours_covariates  ours_combined
+ours_embeddings           0.89               0.86                       0.76          0.86            0.76                    0.69             0.00             0.74           0.55
+ours_covariates           0.85               0.75                       0.71          0.77            0.71                    0.60             0.74             0.00           0.34
+ours_combined             0.82               0.78                       0.73          0.84            0.73                    0.67             0.55             0.34           0.00 
+

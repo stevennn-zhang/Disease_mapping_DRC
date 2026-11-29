@@ -1,0 +1,36 @@
+region 2018: 104 zones, 3418 cases; maps ['official_2019', 'worldpop_1km_2019', 'worldpop_constrained_2020', 'ghs_pop_2020', 'meta_hrsl_2020', 'worldpop_bottomup_2023', 'ours_embeddings', 'ours_covariates', 'ours_combined']; 6 zones with cases in the first 14 days; 9 more zones had cases by day 134
+
+(a) total log-likelihood relative to best, recomputed by summing zones (e2 value in brackets):
+  official_2019                 +0.0 (+0.0)
+  worldpop_1km_2019             -9.1 (-9.1)   zones worse than official_2019: 8, better: 8; 5 largest |differences| = 43% of total; most against: Katwa -10.8, Butembo -3.7, Beni -2.1; most for: Oicha +5.8, Mutwanga +2.0
+  worldpop_constrained_2020     -2.8 (-2.8)   zones worse than official_2019: 7, better: 8; 5 largest |differences| = 40% of total; most against: Katwa -9.3, Butembo -4.4, Boga -1.6; most for: Oicha +5.9, Mandima +3.9
+  ghs_pop_2020                  -5.9 (-5.9)   zones worse than official_2019: 8, better: 8; 5 largest |differences| = 42% of total; most against: Katwa -7.7, Butembo -3.8, Kyondo -2.7; most for: Oicha +5.6, Mandima +3.7
+  meta_hrsl_2020                -6.0 (-6.0)   zones worse than official_2019: 9, better: 8; 5 largest |differences| = 40% of total; most against: Katwa -9.9, Butembo -5.0, Boga -1.8; most for: Oicha +5.9, Mandima +3.8
+  worldpop_bottomup_2023        -7.0 (-7.0)   zones worse than official_2019: 10, better: 7; 5 largest |differences| = 40% of total; most against: Kyondo -5.1, Beni -3.9, Butembo -1.8; most for: Oicha +4.5, Mandima +2.2
+  ours_embeddings              -13.8 (-13.8)   zones worse than official_2019: 12, better: 9; 5 largest |differences| = 41% of total; most against: Katwa -8.6, Beni -4.8, Butembo -4.7; most for: Oicha +4.4, Mandima +4.0
+  ours_covariates               -8.4 (-8.4)   zones worse than official_2019: 13, better: 7; 5 largest |differences| = 39% of total; most against: Beni -5.0, Katwa -3.3, Butembo -3.0; most for: Oicha +4.3, Mambasa +2.4
+  ours_combined                -12.2 (-12.2)   zones worse than official_2019: 13, better: 9; 5 largest |differences| = 39% of total; most against: Katwa -7.1, Beni -5.2, Butembo -4.3; most for: Oicha +4.4, Mandima +3.7
+  equal                        -20.0 (-20.0)   zones worse than official_2019: 13, better: 11; 5 largest |differences| = 44% of total; most against: Katwa -10.3, Beni -4.5, Kamango -3.9; most for: Oicha +5.0, Mandima +3.1
+
+(b) forecast from the first 14 days, horizon 120 days, 300 simulations per map, no background importations:
+  official_2019              expected zones with cases  22.2 (observed 15); mean P for zones actually hit later 0.87, not hit 0.09
+  worldpop_1km_2019          expected zones with cases  25.7 (observed 15); mean P for zones actually hit later 0.89, not hit 0.13
+  worldpop_constrained_2020  expected zones with cases  24.8 (observed 15); mean P for zones actually hit later 0.89, not hit 0.12
+  ghs_pop_2020               expected zones with cases  24.7 (observed 15); mean P for zones actually hit later 0.89, not hit 0.12
+  meta_hrsl_2020             expected zones with cases  25.2 (observed 15); mean P for zones actually hit later 0.89, not hit 0.13
+  worldpop_bottomup_2023     expected zones with cases  23.8 (observed 15); mean P for zones actually hit later 0.87, not hit 0.11
+  ours_embeddings            expected zones with cases  24.1 (observed 15); mean P for zones actually hit later 0.88, not hit 0.11
+  ours_covariates            expected zones with cases  24.0 (observed 15); mean P for zones actually hit later 0.88, not hit 0.11
+  ours_combined              expected zones with cases  23.5 (observed 15); mean P for zones actually hit later 0.87, not hit 0.11
+  zones (not seeded) where the probability differs by > 0.2 between maps: 9 of 98; largest: Mambasa 0.54, Manguredjipa 0.43, Nia-Nia 0.38, Boga 0.38, Pinga 0.31
+
+(c) severity: reported cases per zone, simulated (median of 300) vs observed; rank correlation over all zones, median |log((pred+1)/(obs+1))| over zones with observed or predicted cases:
+  official_2019              day 134: rho 0.85, error x2.6, total 682 vs 531 | whole outbreak: rho 0.70, error x3.0, total 4571 vs 3418
+  worldpop_1km_2019          day 134: rho 0.79, error x2.4, total 751 vs 531 | whole outbreak: rho 0.69, error x3.5, total 5112 vs 3418
+  worldpop_constrained_2020  day 134: rho 0.80, error x2.1, total 708 vs 531 | whole outbreak: rho 0.69, error x3.0, total 4688 vs 3418
+  ghs_pop_2020               day 134: rho 0.80, error x2.1, total 716 vs 531 | whole outbreak: rho 0.68, error x3.6, total 4810 vs 3418
+  meta_hrsl_2020             day 134: rho 0.80, error x2.1, total 724 vs 531 | whole outbreak: rho 0.69, error x3.5, total 4968 vs 3418
+  worldpop_bottomup_2023     day 134: rho 0.81, error x3.0, total 716 vs 531 | whole outbreak: rho 0.69, error x3.0, total 5098 vs 3418
+  ours_embeddings            day 134: rho 0.80, error x3.0, total 728 vs 531 | whole outbreak: rho 0.70, error x3.0, total 5305 vs 3418
+  ours_covariates            day 134: rho 0.80, error x3.0, total 722 vs 531 | whole outbreak: rho 0.70, error x3.0, total 5135 vs 3418
+  ours_combined              day 134: rho 0.81, error x3.0, total 736 vs 531 | whole outbreak: rho 0.71, error x3.0, total 5241 vs 3418

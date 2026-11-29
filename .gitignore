@@ -1,0 +1,15 @@
+# LaTeX build files (report.pdf is kept)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+!data/**/*.log
+*.out
+*.synctex.gz
+*.run.xml
+# Python / OS
+__pycache__/
+*.pyc
+.DS_Store

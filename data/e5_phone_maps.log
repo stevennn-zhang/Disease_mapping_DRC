@@ -1,0 +1,53 @@
+2026 study region: 178 zones; maps ['official_2019', 'worldpop_1km_2019', 'worldpop_constrained_2020', 'ghs_pop_2020', 'meta_hrsl_2020', 'worldpop_bottomup_2023', 'ours_embeddings', 'ours_covariates', 'ours_combined']
+  Ituri cohort: origins ['Rwampara', 'Bunia', 'Nyakunde', 'Mongbalu']; 98 destination zones with presence; top: Lita 21.2%, Nizi 18.1%, Bambu 14.1%, Tchomia 10.5%
+  North Kivu cohort: origins ['Beni', 'Butembo', 'Katwa']; 125 destination zones with presence; top: Musienene 32.0%, Kalunguta 11.1%, Oicha 9.0%, Mabalako 6.6%
+
+(a) gravity model fitted to phone mobility, kernel=exp: KL divergence (lower = closer; per cohort Ituri / North Kivu) and rank correlation of predicted vs observed destination shares
+  official_2019              KL 0.541 / 0.913   rank corr 0.77 / 0.62   a=0.57 D=72
+  worldpop_1km_2019          KL 0.555 / 0.965   rank corr 0.76 / 0.63   a=0.09 D=75
+  worldpop_constrained_2020  KL 0.535 / 0.941   rank corr 0.76 / 0.63   a=0.23 D=76
+  ghs_pop_2020               KL 0.536 / 0.958   rank corr 0.76 / 0.63   a=0.19 D=77
+  meta_hrsl_2020             KL 0.548 / 0.933   rank corr 0.76 / 0.63   a=0.25 D=76
+  worldpop_bottomup_2023     KL 0.520 / 0.969   rank corr 0.76 / 0.62   a=0.11 D=76
+  ours_embeddings            KL 0.528 / 0.969   rank corr 0.76 / 0.62   a=0.07 D=76
+  ours_covariates            KL 0.523 / 0.976   rank corr 0.76 / 0.62   a=0.02 D=76
+  ours_combined              KL 0.528 / 0.973   rank corr 0.76 / 0.62   a=0.01 D=76
+  equal                      KL 0.565 / 0.974   rank corr 0.76 / 0.62   a=0.30 D=75
+  cross-entropy relative to the best map (x1000; lower = better): official_2019 +0, worldpop_1km_2019 +66, worldpop_constrained_2020 +22, ghs_pop_2020 +40, meta_hrsl_2020 +27, worldpop_bottomup_2023 +35, ours_embeddings +43, ours_covariates +45, ours_combined +48, equal +85
+
+(a) gravity model fitted to phone mobility, kernel=power: KL divergence (lower = closer; per cohort Ituri / North Kivu) and rank correlation of predicted vs observed destination shares
+  official_2019              KL 0.396 / 0.910   rank corr 0.78 / 0.62   a=0.69 D=137 g=4.35
+  worldpop_1km_2019          KL 0.417 / 0.979   rank corr 0.76 / 0.63   a=0.02 D=152 g=4.37
+  worldpop_constrained_2020  KL 0.403 / 0.963   rank corr 0.76 / 0.63   a=0.16 D=179 g=4.65
+  ghs_pop_2020               KL 0.403 / 0.977   rank corr 0.75 / 0.63   a=0.12 D=169 g=4.47
+  meta_hrsl_2020             KL 0.415 / 0.957   rank corr 0.75 / 0.63   a=0.17 D=181 g=4.68
+  worldpop_bottomup_2023     KL 0.377 / 0.978   rank corr 0.76 / 0.61   a=0.10 D=150 g=4.25
+  ours_embeddings            KL 0.385 / 0.975   rank corr 0.76 / 0.61   a=0.09 D=144 g=4.20
+  ours_covariates            KL 0.385 / 0.978   rank corr 0.76 / 0.62   a=0.06 D=147 g=4.24
+  ours_combined              KL 0.389 / 0.977   rank corr 0.76 / 0.62   a=0.03 D=147 g=4.24
+  equal                      KL 0.452 / 0.973   rank corr 0.76 / 0.62   a=0.30 D=179 g=4.81
+  cross-entropy relative to the best map (x1000; lower = better): official_2019 +0, worldpop_1km_2019 +89, worldpop_constrained_2020 +59, ghs_pop_2020 +74, meta_hrsl_2020 +66, worldpop_bottomup_2023 +48, ours_embeddings +53, ours_covariates +56, ours_combined +60, equal +119
+
+(b) gravity parameters fitted to the 2026 OUTBREAK (S0, kernel=exp) applied to phone mobility:
+  official_2019              KL 0.423 / 1.318   rank corr 0.77 / 0.63   (outbreak fit: a=0.36 D=45)
+  worldpop_1km_2019          KL 0.460 / 1.302   rank corr 0.76 / 0.63   (outbreak fit: a=0.14 D=48)
+  worldpop_constrained_2020  KL 0.430 / 1.324   rank corr 0.76 / 0.63   (outbreak fit: a=0.27 D=48)
+  ghs_pop_2020               KL 0.451 / 1.474   rank corr 0.76 / 0.63   (outbreak fit: a=0.36 D=45)
+  meta_hrsl_2020             KL 0.439 / 1.322   rank corr 0.76 / 0.63   (outbreak fit: a=0.29 D=48)
+  worldpop_bottomup_2023     KL 0.444 / 1.375   rank corr 0.76 / 0.62   (outbreak fit: a=0.46 D=47)
+  ours_embeddings            KL 0.499 / 1.464   rank corr 0.76 / 0.62   (outbreak fit: a=0.87 D=45)
+  ours_covariates            KL 0.480 / 1.217   rank corr 0.77 / 0.63   (outbreak fit: a=0.45 D=52)
+  ours_combined              KL 0.545 / 1.235   rank corr 0.76 / 0.63   (outbreak fit: a=0.65 D=52)
+  equal                      KL 0.467 / 1.286   rank corr 0.76 / 0.63   (outbreak fit: a=0.50 D=49)
+
+(b) gravity parameters fitted to the 2026 OUTBREAK (S1, kernel=power) applied to phone mobility:
+  official_2019              KL 0.294 / 1.227   rank corr 0.78 / 0.62   (outbreak fit: a=0.41 D=169)
+  worldpop_1km_2019          KL 0.336 / 1.256   rank corr 0.76 / 0.63   (outbreak fit: a=0.16 D=180)
+  worldpop_constrained_2020  KL 0.301 / 1.335   rank corr 0.75 / 0.63   (outbreak fit: a=0.30 D=173)
+  ghs_pop_2020               KL 0.311 / 1.554   rank corr 0.75 / 0.63   (outbreak fit: a=0.40 D=143)
+  meta_hrsl_2020             KL 0.311 / 1.325   rank corr 0.75 / 0.63   (outbreak fit: a=0.31 D=183)
+  worldpop_bottomup_2023     KL 0.303 / 1.492   rank corr 0.76 / 0.61   (outbreak fit: a=0.61 D=99)
+  ours_embeddings            KL 0.320 / 1.588   rank corr 0.75 / 0.61   (outbreak fit: a=0.94 D=87)
+  ours_covariates            KL 0.307 / 1.295   rank corr 0.76 / 0.63   (outbreak fit: a=0.58 D=93)
+  ours_combined              KL 0.368 / 1.328   rank corr 0.75 / 0.62   (outbreak fit: a=0.73 D=100)
+  equal                      KL 0.364 / 1.194   rank corr 0.76 / 0.62   (outbreak fit: a=0.50 D=193)

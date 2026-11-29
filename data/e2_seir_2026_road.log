@@ -1,0 +1,22 @@
+SEIR metapopulation model | region=2026 zones=178 distance=road | 182 days, 11197 cases
+latent Erlang(k=2, mean 9.4 d); infectious Erlang(k=2, mean 7.9 d); ascertainment rho=0.5; implied generation interval mean 15.3 d
+
+(a) fit of each population map (log-likelihood relative to the best map; equal = no population information):
+  official_2019                 -5.4   m=0.050 a=0.36 D=45 k=1.11  R(t) [1.49 1.09 0.97 1.05]
+  worldpop_1km_2019             -5.4   m=0.047 a=0.14 D=48 k=1.11  R(t) [1.5  1.09 0.98 1.05]
+  worldpop_constrained_2020     -4.6   m=0.048 a=0.27 D=48 k=1.11  R(t) [1.5  1.09 0.98 1.05]
+  ghs_pop_2020                  -1.8   m=0.053 a=0.36 D=45 k=1.11  R(t) [1.49 1.09 0.98 1.06]
+  meta_hrsl_2020                -3.9   m=0.049 a=0.29 D=48 k=1.11  R(t) [1.49 1.09 0.98 1.05]
+  worldpop_bottomup_2023        -3.4   m=0.051 a=0.46 D=47 k=1.11  R(t) [1.49 1.09 0.98 1.05]
+  ours_embeddings               +0.0   m=0.054 a=0.87 D=45 k=1.11  R(t) [1.49 1.09 0.97 1.06]
+  ours_covariates               -3.7   m=0.045 a=0.45 D=52 k=1.11  R(t) [1.5  1.09 0.98 1.06]
+  ours_combined                 -2.1   m=0.046 a=0.65 D=52 k=1.11  R(t) [1.5  1.09 0.98 1.06]
+  equal                         -6.3   m=0.046 a=0.50 D=49 k=1.10  R(t) [1.5  1.09 0.98 1.05]
+
+(b) susceptible fraction at the end (best map, rho=0.5): min 0.9563 in Rwampara; median among infected zones 0.9996
+
+(c) 40 forward simulations from the fitted SEIR (ours_embeddings), seeded with the first 14 days of cases; background importation x1:
+  total cases: median 6254 (90% 4420-8637)  vs observed 11197
+  zones with cases: median 92 (90% 82-103)  vs observed 68
+  share of observed infected zones also infected in the simulation: median 0.74
+  correlation of first-case day (simulated vs observed, zones infected in both): median 0.52

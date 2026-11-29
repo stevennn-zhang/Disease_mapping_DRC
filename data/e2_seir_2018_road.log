@@ -1,0 +1,22 @@
+SEIR metapopulation model | region=2018 zones=104 distance=road | 542 days, 3418 cases
+latent Erlang(k=2, mean 9.4 d); infectious Erlang(k=2, mean 7.9 d); ascertainment rho=0.5; implied generation interval mean 15.3 d
+
+(a) fit of each population map (log-likelihood relative to the best map; equal = no population information):
+  official_2019                 +0.0   m=0.169 a=1.13 D=39 k=0.92  R(t) [0.76 1.56 0.96 0.96 1.4  0.82 0.99 0.63 0.97 0.85]
+  worldpop_1km_2019             -9.1   m=0.150 a=0.36 D=42 k=0.91  R(t) [0.76 1.62 0.96 0.95 1.38 0.82 1.   0.63 0.98 0.88]
+  worldpop_constrained_2020     -2.8   m=0.157 a=0.46 D=43 k=0.91  R(t) [0.76 1.61 0.97 0.95 1.38 0.82 1.   0.63 0.97 0.87]
+  ghs_pop_2020                  -5.9   m=0.155 a=0.38 D=41 k=0.91  R(t) [0.76 1.61 0.97 0.95 1.38 0.82 1.   0.63 0.98 0.87]
+  meta_hrsl_2020                -6.0   m=0.152 a=0.43 D=43 k=0.91  R(t) [0.76 1.62 0.97 0.95 1.38 0.82 1.   0.63 0.97 0.88]
+  worldpop_bottomup_2023        -7.0   m=0.149 a=0.68 D=42 k=0.91  R(t) [0.76 1.59 0.96 0.96 1.41 0.82 0.99 0.63 0.98 0.87]
+  ours_embeddings              -13.8   m=0.137 a=0.59 D=40 k=0.90  R(t) [0.76 1.62 0.96 0.96 1.39 0.81 1.   0.62 0.98 0.88]
+  ours_covariates               -8.4   m=0.143 a=0.77 D=43 k=0.91  R(t) [0.76 1.6  0.96 0.96 1.4  0.82 0.99 0.62 0.98 0.87]
+  ours_combined                -12.2   m=0.138 a=0.69 D=42 k=0.90  R(t) [0.76 1.62 0.96 0.96 1.39 0.82 1.   0.62 0.98 0.88]
+  equal                        -20.0   m=0.140 a=0.50 D=38 k=0.90  R(t) [0.76 1.62 0.96 0.96 1.4  0.82 1.   0.62 0.98 0.87]
+
+(b) susceptible fraction at the end (best map, rho=0.5): min 0.9951 in Mandima; median among infected zones 0.9997
+
+(c) 40 forward simulations from the fitted SEIR (official_2019), seeded with the first 14 days of cases; background importation x1:
+  total cases: median 5574 (90% 2747-10069)  vs observed 3418
+  zones with cases: median 62 (90% 42-78)  vs observed 29
+  share of observed infected zones also infected in the simulation: median 0.90
+  correlation of first-case day (simulated vs observed, zones infected in both): median 0.68

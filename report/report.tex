@@ -1,0 +1,448 @@
+% BIOS 431 final report. Build from this folder: latexmk -pdf report.tex
+% Figures: ../figures (made by ../code/fig*.py); model diagram: fig_model.tex (TikZ); bibliography: references.bib.
+\documentclass[11pt,a4paper]{article}
+
+\newif\ifdraft
+\drafttrue
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,makecell}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+\graphicspath{{../figures/}}
+% float placement: allow text and figures to share pages
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.9}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\Nbar}{\bar{N}}
+\newcommand{\lambdanote}{$\lambda_i(t)$ as in Eq.~(1); }
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Fig.}{Figs.}
+\crefname{equation}{Eq.}{Eqs.}
+\ifdraft
+  \newcommand{\verify}{\textcolor{red}{\textbf{[verify]}}}
+  \newcommand{\placeholder}[1]{\textcolor{red}{[#1]}}
+\else
+  \newcommand{\verify}{}
+  \newcommand{\placeholder}[1]{}
+\fi
+
+\title{How much does the population map matter for modeling the spread of Ebola? Two outbreaks in eastern Democratic Republic of the Congo}
+\author{Steven Zhang\\[2pt]\small BIOS 431 final project}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Spatial models of infectious disease need to know how many people live in each area, but in places without a recent census the available population maps disagree.
+In eastern Democratic Republic of the Congo (DRC), which has not had a census since 1984, six widely used maps differ by a median factor of 2.4--2.7 per health zone.
+We fitted a stochastic SEIR metapopulation model of Ebola spread to the 2018--20 and 2026 outbreaks with each of eight population maps, including two that we built without any DRC census data, under five assumptions about how infection travels between zones.
+Forecasts of where and how severely the outbreaks spread changed very little with the map: across maps, the rank correlation between predicted and observed cases per zone varied by only 0.02--0.05, less than it varied across model structures (0.04--0.09).
+How movement was modeled mattered more.
+In a model of when each zone reported its first case, mobile-phone data on where people from the epicenter travel improved predictions beyond a road-distance model in both outbreaks ($p = 2\times10^{-12}$ and $p = 2\times10^{-4}$), with the best predictions coming from a mixture of the two.
+Using any population map was better than assuming equal populations, but no map was consistently best.
+For outbreak models in data-poor settings, effort is better spent on measuring movement than on choosing a population map.
+\end{abstract}
+
+% ===========================================================================
+\section{Introduction}
+
+Metapopulation models divide a region into areas and link them through the movement of people, so that infection in one zone can seed infection in another \citep{riley2007}.
+Two inputs determine this linkage: how many people live in each zone, and how people move between zones.
+When movement is not measured, it is usually described by a gravity model, in which travel between two zones increases with their populations and decreases with the distance between them \citep{xia2004,wesolowski2015eval}.
+Population therefore enters such a model twice, through the number of people who can be infected and through the movement model.
+
+Population numbers usually come from gridded population maps such as WorldPop \citep{tatem2017}, GHS-POP \citep{schiavina2023} or Meta's high-resolution maps \citep{tiecke2017}, which spread census totals across the landscape using satellite imagery and building footprints.
+Where censuses are old these totals are projections, and the maps can disagree severely.
+The DRC last held a census in 1984, yet modelers usually pick one map without asking whether their conclusions depend on it.
+At the same time, aggregated mobile-phone records now allow movement to be measured directly \citep{wesolowski2012}, and during the 2026 outbreak such data predicted which health zones would report cases \citep{ebengo2026}.
+In West Africa, by contrast, a gravity model outperformed phone-derived mobility \citep{kramer2016}.
+
+We asked two questions using the 2018--20 and 2026 Ebola outbreaks in eastern DRC: how much does the choice of population map change a spatial model's fit and forecasts, and how does this compare with how movement between zones is modeled?
+
+% ===========================================================================
+\section{Methods}
+
+\subsection{Data}
+
+\paragraph{Outbreaks.}
+For the 2018--20 Ebola virus outbreak we used daily cumulative confirmed and probable cases per health zone from Ministry of Health bulletins (via the Humanitarian Data Exchange, HDX), 3 August 2018 to 26 January 2020, for the 104 health zones of North Kivu, Ituri and South Kivu (3,418 cases in 29 zones).
+For the 2026 Bundibugyo virus outbreak we used daily cumulative confirmed cases per health zone by report date (OCHA DRC on HDX, compiled by INRB-UMIE from INSP situation reports), 14 May to 11 November 2026, for the 178 health zones of the eight affected provinces (11,197 cases in 68 zones).
+Cumulative counts were carried forward across days without a report, interpolated linearly in time between reports and rounded, and then made non-decreasing by replacing each value with the minimum of all later values (so that downward revisions are applied backward).
+Daily new cases were obtained by differencing.
+A day was used to evaluate the model (``scored'') only if a report was published that day and on the previous day, so that interpolated counts did not contribute.
+
+\paragraph{Population maps.}
+We summed six existing products over each 2019 health-zone polygon: the Ministry of Health population (``official'', 2019), WorldPop unconstrained (1\,km, 2019), WorldPop constrained to settled areas (100\,m, 2020), GHS-POP (1\,km, 2020), Meta high-resolution (about 30\,m, 2020) and WorldPop bottom-up v4.4 (100\,m, built from household registration during bed-net campaigns, mostly 2023).
+We added two maps of our own that use no DRC census data (\cref{sec:learned}), and, as a reference for having no map at all, equal populations in every zone.
+
+\paragraph{Movement.}
+Travel time $\tau_{ij}$ between zones $i$ and $j$ is the OSRM road driving time (minutes) on OpenStreetMap, computed by INRB; missing entries were filled from the reverse direction, then with the largest observed value, and the matrix was symmetrized.
+Mobile-phone mobility comes from Flowminder's analysis of anonymized Vodacom call-detail records (2026, before the outbreak): for two origin \emph{cohorts}, the average number of days their subscribers spent in each health zone.
+The Ituri cohort lives in Bunia, Rwampara, Mongbwalu and Nyankunde (the 2026 epicenter); the North Kivu cohort lives in Beni, Butembo and Katwa (the 2018 epicenter).
+Setting each cohort's own zones to zero and dividing by the total gives $q_{ic}$, the share of cohort $c$'s time away from home spent in zone $i$.
+Zones flagged ``No data'' (no network coverage) were given $q_{ic}=0$.
+No phone data exist for 2018, so the 2026 data were used as a proxy.
+
+\subsection{Transmission model}\label{sec:model}
+
+Each health zone is a population of $N_i$ people who move through Susceptible, Exposed (infected but not yet infectious), Infectious and Removed states (\cref{fig:model}).
+To give realistic, less variable durations, the exposed and infectious periods each consist of two sequential stages (Erlang distributions with shape 2), with means of 9.4 and 7.9 days, giving a generation interval of 15.3 days \citep{who2014}.
+The expected number of new infections in zone $i$ on day $t$ is
+\begin{equation}
+  \lambda_i(t) = \beta(t)\,\frac{S_i(t)}{N_i}\Big[(1-m)\,I_i(t) + m\sum_{j} P_{ij}\,I_j(t)\Big] + \varepsilon_i ,
+  \label{eq:lambda}
+\end{equation}
+where $I_i(t)$ is the number of infectious people in zone $i$ and $\beta(t)$ the transmission rate.
+A fraction $1-m$ of transmission happens at home, and a fraction $m$ happens through travel: $P_{ij}$ is the share of zone $j$'s travel that goes to zone $i$ (with $P_{jj}=0$), so infectious travelers from zone $j$ seed infection in zone $i$.
+The term $\varepsilon_i$ represents background importations from outside the modeled network.
+The reproduction number is $R(t) = 7.9\,\beta(t)$ (transmission rate times mean infectious period); it was estimated separately for consecutive 56-day blocks, with a final incomplete block merged into the preceding one.
+
+In simulations, each zone's population is divided into the compartments $S_i$, $E_{i,1}$, $E_{i,2}$, $I_{i,1}$, $I_{i,2}$ and $R_i$, and the model advances one day at a time as a stochastic chain-binomial process: new infections are drawn around their expected number $\lambda_i(t)$, people move between stages at random, and each person who becomes infectious is reported with probability $\rho$ (\cref{tab:states}).
+When fitting the model to data (\cref{sec:fitting}), these compartments are not simulated: the number of infectious people and the susceptible fraction are instead reconstructed from the reported cases, and the likelihood uses the expected values of this process.
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Daily steps of the stochastic model used in simulations.} Each zone $i$ is updated in this order on every day $t$. Each exposed or infectious stage is left with a constant daily probability, which gives the two-stage (Erlang) durations with means of 9.4 and 7.9 days.}
+\label{tab:states}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l L l@{}}
+\toprule
+Quantity & Meaning & Daily update \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Infection}} \\
+$X_i(t)$ & New infections & $\mathrm{NegBin}\big(\text{mean } \lambda_i(t),\ \text{dispersion } k\big)$, at most $S_i(t)$ \\
+$S_i$ & Susceptible people & $S_i(t+1) = S_i(t) - X_i(t)$ \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Exposed (infected, not yet infectious)}} \\
+$U_{i,s}(t)$ & People leaving exposed stage $s$ ($s = 1, 2$) & $\mathrm{Bin}\big(E_{i,s}(t),\ 2/9.4\big)$ \\
+$E_{i,1}$ & Exposed, stage 1 & $E_{i,1}(t+1) = E_{i,1}(t) + X_i(t) - U_{i,1}(t)$ \\
+$E_{i,2}$ & Exposed, stage 2 & $E_{i,2}(t+1) = E_{i,2}(t) + U_{i,1}(t) - U_{i,2}(t)$ \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Infectious}} \\
+$U_{i,2}(t)$ & Symptom onsets (people becoming infectious) & $U_{i,s}(t)$ with $s = 2$ \\
+$V_{i,s}(t)$ & People leaving infectious stage $s$ ($s = 1, 2$) & $\mathrm{Bin}\big(I_{i,s}(t),\ 2/7.9\big)$ \\
+$I_{i,1}$ & Infectious, stage 1 & $I_{i,1}(t+1) = I_{i,1}(t) + U_{i,2}(t) - V_{i,1}(t)$ \\
+$I_{i,2}$ & Infectious, stage 2 & $I_{i,2}(t+1) = I_{i,2}(t) + V_{i,1}(t) - V_{i,2}(t)$ \\
+$I_i$ & All infectious people, used in Eq.~(1) & $I_i(t) = I_{i,1}(t) + I_{i,2}(t)$ \\
+$R_i$ & Removed (recovered or died) & $R_i(t+1) = R_i(t) + V_{i,2}(t)$ \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Reporting}} \\
+$C_i(t)$ & Reported cases & $\mathrm{Bin}\big(U_{i,2}(t),\ \rho\big)$, with $\rho = 0.5$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Under the gravity model, the share of travel from $j$ to $i$ is
+\begin{equation}
+  P_{ij} = \frac{(N_i/\Nbar)^{a}\,K(\tau_{ij})}{\sum_{k\neq j}(N_k/\Nbar)^{a}\,K(\tau_{kj})}, \qquad i\neq j,
+  \label{eq:gravity}
+\end{equation}
+where $\Nbar$ is the mean zone population, $a$ controls how strongly travelers are drawn to populous zones, and the kernel $K$ describes how travel declines with travel time.
+Population enters through the relative sizes $N_i/\Nbar$ and through the susceptible fraction $S_i(t)/N_i$, which comes from the compartments in simulations and, when fitting, is one minus the cumulative number of reconstructed infections divided by $N_i$ (bounded below by 0).
+Because the outbreaks infected a tiny fraction of each zone, $S_i/N_i$ stays close to 1, and results depend almost entirely on how population is distributed among zones rather than on its total.
+
+\paragraph{Model structures.}
+We compared five structures that differ in how zones are connected (\cref{fig:model}D):
+S0 uses an exponential kernel, $K(\tau) = \exp(-\tau/D)$, constant importations $\varepsilon_i = \varepsilon$ and gravity travel;
+S1 uses a power-law kernel, $K(\tau) = (1+\tau/D)^{-g}$, whose heavier tail allows occasional long-distance spread \citep{meyer2014};
+S2 adds importations that scale with zone size, $\varepsilon_i = \varepsilon\,(N_i/\Nbar)^{b}$, so that large towns are seeded more often;
+S3 replaces gravity with the observed phone shares for travel leaving the two cohorts' zones; and
+S4 uses a weighted mixture of gravity and phone shares for that travel.
+In S3, for an origin zone $j$ belonging to cohort $c$ with home zones $O_c$, travel to the cohort's other home zones keeps its gravity share, and the remaining travel is distributed according to the phone data:
+\begin{equation}
+  P^{\text{phone}}_{ij} =
+  \begin{cases}
+    P_{ij}, & i \in O_c,\\[2pt]
+    \Big(1-\sum_{k\in O_c}P_{kj}\Big)\,q_{ic}, & i \notin O_c.
+  \end{cases}
+  \label{eq:phone}
+\end{equation}
+In S4, $P^{\text{mix}}_{ij} = (1-w)\,P_{ij} + w\,P^{\text{phone}}_{ij}$ with the phone weight $w$ estimated, so that $w=0$ gives S2 and $w=1$ gives S3.
+Travel from zones outside the cohorts always follows gravity.
+S4 was added after the invasion analysis below showed that a mixture fitted best.
+
+\begin{figure}[tbp]
+  \input{fig_model}
+  \caption{\textbf{Model structure.}
+  (A) SEIR stages within each health zone and the observation model.
+  (B) Coupling between zones through travel, following gravity or, in structures S3 and S4, phone data.
+  (C) Exponential (S0) and power-law (S1) kernels as fitted to the 2026 outbreak with the GHS-POP map ($D = 45$\,min; $D = 143$\,min and $g = 6.14$), on a logarithmic scale.
+  (D) The five structures.}
+  \label{fig:model}
+\end{figure}
+
+\subsection{Fitting the model to case data}\label{sec:fitting}
+
+Rather than simulating the unobserved epidemic, we reconstructed it from the reported cases and asked how well the model predicts each day's cases given the epidemic so far.
+We assumed that half of all cases are reported ($\rho = 0.5$) and that cases are reported on the day symptoms begin, so that $y_i(t) = c_i(t)/\rho$ is the number of new infectious people in zone $i$ on day $t$, where $c_i(t)$ is reported cases.
+The number of infectious people is then
+\begin{equation}
+  I_i(t) = \sum_{u=0}^{59} s(u)\,y_i(t-u),
+\end{equation}
+where $s(u)$ is the probability that an infectious period lasts longer than $u + \tfrac12$ days (Erlang, shape 2, mean 7.9 days).
+Infections become reported cases after the exposed period, so the expected number of reported cases is
+\begin{equation}
+  \mu_i(t) = \rho\sum_{l=1}^{60} f(l)\,\lambda_i(t-l),
+\end{equation}
+where $f(l)$ is the probability that the exposed period lasts $l$ days (Erlang, shape 2, mean 9.4 days, discretized by day and normalized over 1--60 days).
+Reported cases were modeled with a negative binomial distribution with mean $\mu_i(t)$ and dispersion $k$, which allows for the clustering of cases typical of Ebola (smaller $k$ means more clustering).
+The log-likelihood is the sum of the negative binomial log-probabilities over all zones and all scored days after the first 30 days of each outbreak, which are excluded because the reconstructed epidemic is incomplete at the start.
+
+The parameters, their meaning and the ranges searched are given in \cref{tab:params}.
+For each combination of outbreak, structure and population map, we maximized the log-likelihood with the L-BFGS-B algorithm from six starting points (all combinations of $\operatorname{logit} m \in \{-3, -1.5, 0\}$ and $D \in \{20, 60\}$ minutes, with $\log R = 0$, $a = 0.5$, $k = 0.5$, $\varepsilon = 10^{-3}$, $g = 2$, $b = 0.5$, $\operatorname{logit} w = 0$) and kept the best.
+The log-likelihood is used throughout to compare fits; a difference of a few units is small and differences of 10 or more are substantial.
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Parameters of the transmission model.} Fixed values are taken from the literature; all others were estimated by maximum likelihood within the ranges shown.}
+\label{tab:params}
+\small
+\begin{tabularx}{\textwidth}{@{}l L l@{}}
+\toprule
+Parameter & Meaning & Value or range \\
+\midrule
+$R$ (one per 56-day block) & Reproduction number & 0.02--20 \\
+$m$ & Fraction of transmission through travel & $10^{-4}$--0.95 \\
+$a$ & Attraction of travel to populous zones & $-1$ to 3 \\
+$D$ & Distance scale of the kernel (minutes of travel) & 5--2,000 \\
+$g$ & Tail of the power-law kernel (S1--S4) & 0.3--8 \\
+$k$ & Negative binomial dispersion & 0.01--100 \\
+$\varepsilon$ & Background importations per zone per day & $3\times10^{-7}$--1 \\
+$b$ & Scaling of importations with zone size (S2--S4) & 0--2 \\
+$w$ & Phone weight in the travel mixture (S4) & 0.0025--0.9975 \\
+\midrule
+$\rho$ & Fraction of cases reported & 0.5 (fixed) \\
+Exposed period & Erlang, 2 stages & mean 9.4 days (fixed) \\
+Infectious period & Erlang, 2 stages & mean 7.9 days (fixed) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Forecasts}
+
+To see how the map changes predictions, each fitted model was simulated forward 300 times.
+The simulations followed the daily steps in \cref{tab:states}, starting from $S_i = N_i$ (rounded) with all other compartments empty. During the first 14 days, the observed cases of each day were converted to $c/\rho$ symptom onsets, added to $I_{i,1}$ and removed from $S_i$, and counted as reported; from day 14 onward, reported cases were drawn as in \cref{tab:states}.
+The simulations used the reproduction numbers estimated for each 56-day block, so they forecast where cases occur given the fitted course of transmission over time, rather than when the outbreak would end.
+Importations were switched off in S0 and S1, so that spread could occur only through travel, but kept in S2--S4, where they are part of the structure.
+We scored the severity forecast by the Spearman rank correlation between the median simulated and the observed number of cases per zone over the whole outbreak, and summarized its error as the typical factor $\exp(\operatorname{median}|\log\{(\hat c_i+1)/(c_i+1)\}|)$ over zones with at least one predicted or observed case.
+For zones without cases in the first 14 days, we computed the probability of at least one reported case within the following 120 days and counted the zones whose probability differed by more than 0.2 between maps.
+
+\subsection{Comparing population maps}
+
+Because neighboring zones share an epidemic, the usual standard errors overstate certainty, so we measured uncertainty by resampling whole health zones.
+In the zone bootstrap, zones were drawn with replacement 2,000 times and each zone's contribution to the log-likelihood summed, with parameters held at their estimates; this gives 90\% intervals for differences between maps and the probability that each map ranks first.
+To check that holding parameters fixed did not understate uncertainty, we also refitted every map under S0 to 200 resamples, using the number of times each zone was drawn as its weight in the likelihood.
+
+As a test of the maps that does not depend on either outbreak, we asked how well each map, through a gravity model, reproduces where the phone cohorts actually travel.
+For each map, the predicted share of cohort $c$'s travel going to zone $i$ was $p_{ic} \propto \sum_{o\in O_c} (N_o/\sum_{o'} N_{o'})\,(N_i/\Nbar)^{a}K(\tau_{io})$ over zones outside the cohort, and $a$, $D$ and (for the power-law kernel) $g$ were chosen to minimize the cross-entropy $-\sum_c\sum_i q_{ic}\log p_{ic}$.
+Lower cross-entropy means closer agreement with observed travel.
+Intervals came from resampling destination zones 200 times and refitting.
+We also tested whether averages of the maps (geometric mean, arithmetic mean and median of zone shares, and weighted combinations with weights estimated on the same outbreak, on the other outbreak, or from the phone data) outperform single maps.
+
+\subsection{Invasion analysis}\label{sec:invasion}
+
+Most of the likelihood above comes from transmission within zones that are already infected, where movement plays little role.
+Movement matters most for \emph{invasions}, the moment a zone reports its first case.
+Following \citet{ebengo2026}, we therefore modeled invasions directly with a weekly hazard model, a form of survival analysis in which each zone is ``at risk'' of invasion until its first case.
+The probability that zone $i$ reports its first case in week $v$, given none before, is $1-\exp\{-\Lambda_i(v)\}$, with
+\begin{equation}
+  \Lambda_i(v) = \sum_{c=1}^{2} \beta_c\,s_{ic}\,F_c(v) \;+\; \gamma\sum_{j\notin O} P_{ij}\,F_j(v) \;+\; \varepsilon\,(N_i/\Nbar)^{b},
+  \label{eq:hazard}
+\end{equation}
+where $F_j(v) = \sum_{t\in v}\sum_l f(l)\,I_j(t-l)$ is the infection pressure generated by zone $j$ in week $v$, $F_c = \sum_{j\in O_c} F_j$ is the pressure from cohort $c$'s home zones, and $O$ is the set of all cohort zones.
+The first term is infection carried by travelers from the two epicenters, distributed according to $s_{ic}$; the second is spread from other infected zones through gravity (\cref{eq:gravity}, power-law kernel); and the third is background importation.
+The log-likelihood sums $-\Lambda_i(v)$ over every week in which a zone remained uninvaded and $\log[1-\exp\{-\Lambda_i(v)\}]$ for the week of its first case.
+Target zones were all zones outside the cohorts with no case in week 0: 170 zones (60 invaded within 26 weeks) in 2026 and 93 zones (19 invaded within 77 weeks) in 2018.
+
+We compared three versions of the travelers' destinations $s_{ic}$: \emph{gravity},
+\begin{equation}
+  s_{ic} \propto \sum_{o\in O_c}\frac{N_o}{\sum_{o'\in O_c}N_{o'}}\,\Big(\frac{N_i}{\Nbar}\Big)^{a}K(\tau_{io}), \qquad i\notin O,
+\end{equation}
+with a power-law kernel; \emph{phone}, the observed shares $q_{ic}$ renormalized over zones outside the cohorts; and a \emph{mixture}, $(1-w)$ gravity $+\;w$ phone.
+All other terms are the same in the three versions, so the comparison isolates where the epicenters' travelers go.
+Parameters were estimated by maximum likelihood (L-BFGS-B; three starting points, each combined with three starting values of $w$ for the mixture, plus starts at the gravity and phone solutions).
+
+Three one-sided tests were specified before the analysis and corrected for multiple testing with Holm's method \citep{holm1979}, with the official map as primary.
+T1 asked whether phone data add to gravity in 2026 (mixture against gravity); because the null value $w = 0$ lies at the edge of its range, the likelihood-ratio statistic was compared with a 50:50 mixture of zero and a $\chi^2_1$ distribution, $p = \tfrac12 P(\chi^2_1 > \mathrm{LR})$ \citep{selfliang1987}.
+T2 repeated T1 for 2018.
+T3 compared S3 with S2 in the transmission model for 2026, using only the zone-days up to and including each zone's first case, with a zone bootstrap of 4,000 resamples.
+Because the likelihood-ratio test treats zone-weeks as independent, we also refitted the models to 500 zone bootstrap resamples, and ran a permutation test in which the phone shares were shuffled among target zones 500 times and the mixture refitted; if phone data carried no real information, shuffled data would improve the fit as much as the real data.
+We repeated T1 and T2 excluding ``No data'' zones.
+
+\subsection{Census-free population maps}\label{sec:learned}
+
+Because census counts are known only for whole districts, we trained a model that predicts population density for every 160\,m pixel such that the pixels within each district add up to its census count (``learning from aggregates''; \citealp{law2018}).
+Training data were 416 sectors of Rwanda (2023 projection from the 2022 census), 135 districts of Uganda (2023 projection) and 117 communes of Burundi (2022 projection).
+The log density of pixel $p$ in country $c$ was modeled as $b_c + \bm{\theta}^{\top} z_p$, where $z_p$ contains the pixel's standardized satellite features plus the squares of its first 16 principal-component scores (to allow curved relationships), and $b_c$ is a country-specific level that absorbs differences between countries' projections.
+A district's predicted population is the pixel area times the sum of $\exp(b_c + \bm{\theta}^{\top} z_p)$ over its pixels, and the parameters minimize the squared error in log district population plus a ridge penalty that shrinks the coefficients toward zero to avoid overfitting.
+At most 400 pixels were sampled per district and reweighted, and Ugandan pixels were subsampled by a factor of eight.
+We used two feature sets: the 64-dimensional AlphaEarth Foundations satellite embeddings \citep{brown2025} and WorldPop covariates describing buildings and night lights (Google and Microsoft building counts and areas, mean building area, building presence, built-up surface and volume, and VIIRS night lights).
+The penalty strength and use of the squared terms were chosen by leaving out one country at a time, which tests transfer to an unseen country; accuracy is the median absolute log error of district populations rescaled to their group total, reported as a typical percentage error.
+The models were applied to DRC using 2018 features for the 2018 outbreak and 2025 features for 2026, with the country level averaged and zone totals rescaled to the official regional total.
+To check whether DRC lies within the range of the training data, we compared the distance in feature space from each DRC zone to its nearest training district with the training districts' distances to one another, and with the same distance for Ugandan districts relative to Rwandan and Burundian ones (the shift the models handled in validation), and visualized the districts' and zones' mean features with UMAP.
+
+% ===========================================================================
+\section{Results}
+
+\subsection{Population maps disagree, but forecasts barely change}
+
+The six existing maps disagree substantially (\cref{fig:overview}b, e).
+The ratio of the highest to the lowest estimate for a zone had a median of 2.7 in the 2018 region (interquartile range 1.9--3.8) and 2.4 in the 2026 region (1.7--3.5), and 69\% and 65\% of zones differed by at least a factor of two.
+
+Despite this, forecasts of where and how severely Ebola spread changed little with the map (\cref{fig:mapstruct}b, d; \cref{fig:severity}).
+Within a structure, the rank correlation between predicted and observed cases per zone varied by only 0.02--0.05 across the eight maps, whereas for a given map it varied by 0.04--0.09 across structures.
+No forecast was very accurate: rank correlations were 0.62--0.75 and the typical error in a zone's case count was a factor of 2.7--5.7.
+All maps predicted similar case counts for the hardest-hit zones and under- or over-predicted the same zones (\cref{fig:severity}b, e).
+The predicted probability that a zone would report a case within 120 days differed by more than 0.2 between maps for only 7--13 of 98 zones in 2018 and 7--16 of 164 zones in 2026.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_outbreaks.png}
+  \caption{\textbf{Two Ebola outbreaks in eastern DRC, and population maps that disagree.}
+  \textbf{a},~\textbf{d},~Reported cases per health zone over each outbreak (log color scale; gray, no cases), with province boundaries and major towns.
+  \textbf{b},~\textbf{e},~Ratio of the highest to the lowest of six existing population maps in each zone (log color scale).
+  \textbf{c},~\textbf{f},~Weekly reported cases (2018--20: confirmed and probable; 2026: confirmed, by report date); the orange band marks the first 14 days, used to seed forecasts. The final, incomplete week is not shown.
+  Top, 2018--20 outbreak (104 zones, 3,418 cases); bottom, 2026 outbreak (178 zones, 11,197 cases).}
+  \label{fig:overview}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_map_vs_structure.png}
+  \caption{\textbf{Effect of the population map compared with that of the model structure.}
+  \textbf{a},~\textbf{c},~Model fit. Upper section: log-likelihood of each population map relative to the best map under S0; lower section: log-likelihood of each structure, fitted with its best map, relative to S0. Points are medians and bars 90\% zone-bootstrap intervals; values at right give the probability that each map ranks first, P(best). Positive values indicate a better fit.
+  \textbf{b},~\textbf{d},~Forecast accuracy: Spearman rank correlation between predicted (median of 300 simulations) and observed cases per zone, for each structure; each point is a population map and horizontal lines are means across maps.
+  Top, 2018--20; bottom, 2026.}
+  \label{fig:mapstruct}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_severity.png}
+  \caption{\textbf{Predicted and observed outbreak severity by population map} (structure S0, 300 simulations from the first 14 days, spread only through travel).
+  \textbf{a},~\textbf{d},~Observed against predicted (median of simulations) cumulative cases per zone over the whole outbreak, all maps (log scales with zero; solid line, equality; dotted lines, three-fold error).
+  \textbf{b},~\textbf{e},~The 12 most affected zones: predicted cases for each map (symbols) and observed cases (black bar).
+  \textbf{c},~\textbf{f},~Spearman correlation between predicted and observed cases per zone for each map, over the first 120 days (open) and the whole outbreak (filled).
+  Top, 2018--20; bottom, 2026.}
+  \label{fig:severity}
+\end{figure}
+
+\subsection{Phone data predict where Ebola goes next}
+
+Adding phone data to gravity greatly improved predictions of which zones were invaded and when (\cref{tab:invasion}; \cref{fig:invasion}).
+In 2026, the mixture improved the log-likelihood by 24.1 units (T1: $\mathrm{LR} = 48.3$, $p = 1.8\times10^{-12}$, Holm-adjusted $5.5\times10^{-12}$), with a phone weight of 0.35.
+The result replicated in 2018 using the 2026 phone data (T2: $\mathrm{LR} = 12.8$, $p = 1.7\times10^{-4}$, Holm-adjusted $3.4\times10^{-4}$; $w = 0.39$), and held for every population map.
+It was robust to the assumptions of the test: the gain disappeared in none of the refitted bootstrap resamples in 2026 and in 2.8\% in 2018; no shuffled data set produced as large a gain (permutation $p < 0.002$ in both outbreaks); and excluding zones without phone data left it highly significant ($\mathrm{LR} = 32.4$ and 12.7).
+
+Gravity and phone data were complementary: gravity also improved on the phone data alone ($\mathrm{LR} = 14.8$ and 17.0, both $p < 10^{-4}$).
+Phone data captured long trips to invaded zones far from the epicenter, such as Nia-Nia and Makiso-Kisangani, whereas gravity covered nearby zones that the phone data missed (\cref{fig:invasion}a).
+The gain from phone data was larger than the difference between any two population maps on the same invasions (20.8--24.1 against 3.7 log-likelihood units in 2026; 4.5--6.8 against 3.3 in 2018; \cref{fig:invasion}b, e).
+
+In the full transmission model, replacing gravity entirely with phone data (S3 against S2, T3) did not improve the fit to invasions significantly (+7.6, $p = 0.17$), but the mixture (S4) did improve the fit to the whole outbreak: by 13.0--17.4 units in 2018 (bootstrap probability of no improvement 0.02--0.04) and by 10.6--19.1 in 2026 (0.07--0.12), with phone weights of 0.41--0.50 and 0.73--0.90.
+S4 was the only structure to improve on S0 in both outbreaks (\cref{fig:mapstruct}a, c).
+Long-distance jumps remained poorly predicted: the 13 zones west of 27\textdegree E that reported cases in 2026, including Kisangani and Buta, had a mean forecast probability of a case of at most 0.27 under any structure.
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Invasion-hazard model (official population map).}
+Log-likelihood relative to the gravity version. Tests were specified before the analysis, one-sided and Holm-adjusted across T1--T3 (T3: $+7.6$, $p = 0.17$).}
+\label{tab:invasion}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & Target zones & \multicolumn{2}{c}{$\Delta$ log-lik vs gravity} & Phone weight $w$ & LR, mix & $p$ & Permutation & LR, mix \\
+\cmidrule(lr){3-4}
+Outbreak & (invaded) & Phone & Mixture & [90\% bootstrap] & vs gravity & (Holm) & $p$ & vs phone \\
+\midrule
+2026 & 170 (60) & $+16.7$ & $+24.1$ & 0.35 [0.06, 0.84] & 48.3 & \makecell{$1.8\times10^{-12}$\\($5.5\times10^{-12}$)} & $<0.002$ & 14.8 \\
+2018 & 93 (19) & $-2.1$ & $+6.4$ & 0.39 [0.04, 0.62] & 12.8 & \makecell{$1.7\times10^{-4}$\\($3.4\times10^{-4}$)} & $<0.002$ & 17.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig5_invasion.png}
+  \caption{\textbf{Phone data predict zone invasions beyond road gravity.}
+  \textbf{a},~\textbf{d},~Share of the epicenter cohorts' travelers going to each target zone under the fitted gravity model (official map) and in the phone data (log scales). The two invaded zones with the largest excess of phone over gravity share are labeled.
+  \textbf{b},~\textbf{e},~Invasion log-likelihood for each population map under gravity (open symbols), phone only (crosses) and the gravity--phone mixture (filled symbols), relative to the best map under gravity; the blue band shows the range across maps under gravity.
+  \textbf{c},~\textbf{f},~Likelihood-ratio statistic for the mixture against gravity: observed value (red line), refitted zone bootstrap (dark blue outline, 500 resamples) and permutation null with phone shares shuffled among zones (light blue, 500 permutations).
+  Top, 2026; bottom, 2018--20 with 2026 phone data as a proxy.}
+  \label{fig:invasion}
+\end{figure}
+
+\subsection{A map is better than none, but no map is reliably best}
+
+In the phone test, every map reproduced observed travel better than equal populations, the only option whose interval excluded zero (cross-entropy 119 units higher than the official map, 90\% interval 27--280).
+The official map fitted travel best (probability of ranking first 0.47).
+In the outbreak fits, equal populations never ranked first in the refitted bootstrap and fitted worse than the best map in both outbreaks ($-19.0$, 90\% interval $-54.0$ to $-2.8$, in 2018; $-7.0$, $-25.4$ to $-0.4$, in 2026).
+
+Which map fitted best, however, differed between outbreaks (\cref{fig:mapstruct}a, c).
+In 2018 the official map was most likely best (probability 0.50), and five zones on the Beni--Butembo axis accounted for 49\% of the difference between maps; in 2026 our census-free AlphaEarth map was most likely best (0.46), followed by GHS-POP (0.31).
+WorldPop at 1\,km was consistently among the worst.
+Averaging maps did not help: averages ranked mid-table, and weights estimated on one outbreak did not transfer to the other.
+
+Of the census-free maps, the one based on buildings and night lights predicted the population of a held-out country best (typical error about 14\%), and the AlphaEarth map worst (22--23\%).
+In feature space, DRC zones lay 2.0--2.1 times farther from their nearest training district than training districts lie from one another, comparable to Uganda's distance from Rwanda and Burundi (1.8--2.0 times), a shift the models had handled in validation; forest zones in northern DRC, however, lay outside the training data altogether (\cref{fig:umap}).
+Yet the AlphaEarth map fitted the 2026 outbreak best, while both learned maps ranked near the bottom in 2018: accuracy against census counts did not predict usefulness for outbreak modeling.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig6_feature_coverage.png}
+  \caption{\textbf{Coverage of DRC by the training data of the census-free maps} (2025 features).
+  UMAP projections of the models' input features, using AlphaEarth embeddings only (top) or AlphaEarth embeddings with building and night-light covariates (bottom).
+  \textbf{a},~\textbf{d},~Mean features of training districts (Rwanda, Burundi, Uganda; circles) and DRC health zones of the 2026 region (diamonds), colored by country or region.
+  \textbf{b},~\textbf{e},~The same, colored by population density (log$_{10}$ people per km$^2$; DRC zones from the WorldPop bottom-up map, outlined).
+  \textbf{c},~\textbf{f},~Individual 160\,m pixels (up to 15,000 per group).}
+  \label{fig:umap}
+\end{figure}
+
+% ===========================================================================
+\FloatBarrier
+\section{Discussion}
+
+Population maps that disagreed two- to three-fold for most health zones produced nearly the same forecasts of Ebola spread in two outbreaks, whereas phone-measured movement predicted which zones the virus reached next, beyond what road distance predicted.
+Forecasts are insensitive to the map for three reasons: the movement parameters ($a$ and $D$) adjust to each map during fitting and absorb much of the difference; all maps share the same road network and the same observed epidemic; and the model's own errors (cases per zone off by a factor of 3 to 6) are much larger than the differences the maps produce.
+Movement data, in contrast, add information that cannot be recovered by re-weighting populations.
+The signal appeared clearly only when we modeled invasions, because most of an outbreak's case counts reflect transmission within already-infected zones; model comparisons are most informative when they target the part of the data that the compared components explain.
+Phone data and gravity were complementary: phone records capture long-distance links that gravity underweights, while gravity covers zones outside the phone network, which may explain why gravity outperformed phone data in West Africa \citep{kramer2016}.
+
+The study has limitations.
+The phone data are shares rather than counts, come from one network, two origin areas and 2026 only, and miss some zones; the 2018 analysis relies on data collected six years later and on only 19 invasions.
+The mixture structure S4 was added after seeing the invasion results.
+The zone bootstrap ignores correlation between neighboring zones, the forecasts reuse the fitted reproduction numbers, and the reporting fraction and disease periods were fixed.
+Interventions, insecurity and health-seeking behavior were not modeled; they are shared across maps and so should not bias comparisons between maps, but they limit the accuracy of every forecast.
+
+In practice, spatial outbreak models in data-poor settings should be run with several population maps, because the choice matters little and no map can be shown to be best, and investment should go into mobility data, combined with rather than replacing gravity models.
+Long-distance jumps, such as those to Kisangani and Buta in 2026, remain the main blind spot.
+
+\bibliographystyle{plainnat}
+\begingroup\small\setlength{\bibsep}{2pt}
+\bibliography{references}
+\endgroup
+
+\end{document}

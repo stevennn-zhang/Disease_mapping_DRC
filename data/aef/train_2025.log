@@ -1,0 +1,27 @@
+YEAR=2025; 668 units (BDI 117, RWA 416, UGA 135); 3111582 pixels; pixel area / polygon area 1.000; covariates missing for 0.0007 of pixels
+  emb done (chosen emb: +quad16 lambda=3)
+  cov done (chosen cov: +quad16 lambda=3)
+  both done (chosen both: +quad16 lambda=10)
+
+units rescaled to CV-group totals; medAE = median |log(pred/census)|; R2 of log population vs "every unit = group mean":
+                                       BDI medAE  BDI R2  RWA medAE  RWA R2  UGA medAE  UGA R2  all medAE  all R2
+model                                                                                                            
+emb: linear lambda=1 | country out         0.221   0.129      0.238   0.192      0.336  -0.224      0.248   0.054
+emb: +quad16 lambda=3 | country out        0.192   0.550      0.186   0.311      0.279   0.110      0.199   0.290
+emb: +quad16 lambda=10 | country out       0.210   0.564      0.192   0.287      0.247   0.273      0.204   0.329
+emb: +quad16 lambda=3 | group out          0.195   0.427      0.171   0.469      0.174   0.690      0.174   0.529
+cov: linear lambda=1 | country out         0.114   0.783      0.140   0.567      0.141   0.758      0.138   0.662
+cov: +quad16 lambda=3 | country out        0.110   0.802      0.133   0.442      0.143   0.698      0.135   0.581
+cov: +quad16 lambda=10 | country out       0.097   0.810      0.138   0.515      0.155   0.650      0.142   0.606
+cov: +quad16 lambda=3 | group out          0.102   0.818      0.124   0.617      0.151   0.759      0.125   0.694
+both: linear lambda=1 | country out        0.186   0.489      0.170   0.463      0.198   0.546      0.177   0.493
+both: +quad16 lambda=3 | country out       0.188   0.498      0.169   0.432      0.209   0.439      0.179   0.445
+both: +quad16 lambda=10 | country out      0.185   0.603      0.160   0.491      0.220   0.563      0.176   0.532
+both: +quad16 lambda=10 | group out        0.121   0.791      0.139   0.562      0.138   0.800      0.137   0.673
+worldpop_constrained (not held out)        0.090   0.826      0.039   0.949      0.022   0.985      0.039   0.939
+ghs_pop (not held out)                     0.066   0.932      0.089   0.769      0.031   0.982      0.068   0.862
+area_only (not held out)                   0.239  -0.037      0.280  -0.864      0.405  -0.730      0.291  -0.683
+
+final emb model (quad=16, lambda=3) -> data/aef/model_2025_emb.npz
+final cov model (quad=16, lambda=3) -> data/aef/model_2025_cov.npz; linear coefficients per unit of feature: log_gl_count +0.21, log_gl_area +0.09, log_ms_count +0.40, log_ms_area -0.05, log_mean_bldg_area +0.14, has_bldg +0.44, log_built_S +0.10, log_built_V +0.09, log_viirs -0.30, cov_missing -0.02
+final both model (quad=16, lambda=10) -> data/aef/model_2025_both.npz
