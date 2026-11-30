@@ -91,7 +91,7 @@ Shared modules:
 
 - **Case data:**
   - `data/extra/hdx2018_hz.csv`: 2018–20 outbreak. Daily cumulative confirmed and probable cases per health zone, from Ministry of Health bulletins via HDX (CC BY-IGO).
-  - `data/extra/bvd2026_cases.csv`: 2026 outbreak. Daily cumulative cases per health zone, OCHA DRC via HDX (CC BY). The underlying data are the INRB-UMIE compilation of INSP situation reports. **INRB asks to be contacted before these data are used in a publication.**
+  - `data/extra/bvd2026_cases.csv`: 2026 outbreak. Daily cumulative cases per health zone, OCHA DRC via HDX (CC BY). The underlying data are the INRB-UMIE compilation of INSP situation reports. 
   - `data/cases/ebola_drc.csv`: andersen-lab weekly compilation for 2018–20. It is read only by `zone_pop.py` for descriptive columns.
 - **Mobility:**
   - `data/extra/fm_*_subscriber_days.csv`: Flowminder phone-based mobility from Vodacom call-detail records, 2026 (HDX, CC BY).
