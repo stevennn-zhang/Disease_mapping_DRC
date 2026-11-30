@@ -68,7 +68,6 @@ Shared modules:
 - `data_loader.py`: cases, populations and travel times.
 - `seir_model.py`: the transmission model and its likelihood, structures S0–S4, and the simulator.
 - `aef_lib.py`: helpers for the census-free maps.
-- `journal_style.py`: figure style.
 
 ## Where the report's results come from
 
