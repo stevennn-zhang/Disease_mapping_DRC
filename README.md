@@ -117,8 +117,3 @@ Shared modules:
 | `data/aef/{2018,2025}/...` | AlphaEarth Foundations annual embeddings (Source Cooperative mirror; index at data.source.coop/tge-labs/aef/v1/annual/aef_index.csv); downloaded by `aef_download.py` |
 | `data/cov/...` | WorldPop Global2 covariates; downloaded by `cov_download.py`, stacked by `cov_stack.py` |
 | `data/{rwanda,uga}/shp/`, `data/bdi/gb_adm2.geojson`, `data/{rwanda,uga,bdi}/worldpop_constrained_2020.tif` | HDX cod-ab-rwa / cod-ab-uga, geoBoundaries BDI ADM2, WorldPop constrained 2020 (baselines in `aef_train.py`) |
-
-## Notes
-
-- Forecast simulations reuse the reproduction numbers fitted to the whole outbreak (see the report's Methods). They therefore predict where cases occur given the observed course of transmission, not when an outbreak ends.
-- Everything in this directory was produced on 29 November 2026. It is a cleaned subset of the working project. Scripts for exploratory analyses that are not used in the report were left out.
